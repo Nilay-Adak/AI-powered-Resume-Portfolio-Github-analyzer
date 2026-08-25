@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In - Codefolio AI</title>
+  <meta name="description" content="Sign in to access your personalized developer career intelligence workspace." />
+  <meta name="theme-color" content="#030712" />
+
+  <!-- Fonts & Styles -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/universe.css" />
+  <link rel="stylesheet" href="css/glass.css" />
+  <link rel="stylesheet" href="css/modals.css" />
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script type="module" src="js/auth.js"></script>
+
+  <style>
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #030712;
+      color: #f8fafc;
+      overflow-x: hidden;
+      padding: 24px 16px;
+    }
+
+    .auth-container {
+      width: 100%;
+      max-width: 1060px;
+      min-height: 600px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: rgba(10, 16, 32, 0.85);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(99, 102, 241, 0.25);
+      border-radius: var(--radius-xl);
+      box-shadow: 0 25px 60px -10px rgba(0, 0, 0, 0.85), 0 0 40px rgba(99, 102, 241, 0.15);
+      overflow: hidden;
+      position: relative;
+      z-index: 2;
+    }
+
+    @media (max-width: 860px) {
+      .auth-container {
+        grid-template-columns: 1fr;
+        max-width: 480px;
+      }
+      .auth-left-brand {
+        display: none !important;
+      }
+    }
+
+    .auth-left-brand {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(9, 14, 29, 0.98) 100%);
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .auth-right-form {
+      padding: 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: rgba(8, 13, 27, 0.8);
+    }
+
+    .auth-alert-error {
+      background: rgba(244, 63, 94, 0.12);
+      border: 1px solid rgba(244, 63, 94, 0.35);
+      color: #fb7185;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      margin-bottom: 18px;
+      display: none;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .password-wrapper {
+      position: relative;
+    }
+
+    .password-toggle-btn {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--color-text-muted);
+      cursor: pointer;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .password-toggle-btn:hover {
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ambient Glow -->
+  <div class="cosmic-nebula-glow glow-top-right" aria-hidden="true"></div>
+  <div class="cosmic-nebula-glow glow-center-left" aria-hidden="true"></div>
+
+  <main class="auth-container">
+    
+    <!-- Left Branding Panel -->
+    <div class="auth-left-brand">
+      <div>
+        <a href="/" class="brand-logo" style="margin-bottom: 32px; display: inline-flex;">
+          <div class="logo-glyph">
+            <i data-lucide="hexagon" style="width: 20px; height: 20px;"></i>
+          </div>
+          <span>Codefolio<span style="color: var(--color-cyan);">.AI</span></span>
+        </a>
+
+        <div class="eyebrow-badge" style="margin-bottom: 16px;">CAREER INTELLIGENCE</div>
+        <h2 style="font-size: 32px; font-weight: 800; line-height: 1.2; margin-bottom: 14px;">
+          Welcome Back <br /><span class="text-gradient">to Command Center</span>
+        </h2>
+        <p class="body-text" style="font-size: 14.5px; line-height: 1.6; color: #94a3b8; margin-bottom: 24px;">
+          Sign in to access your synchronized ATS resume scores, GitHub repository signals, and personalized career roadmap.
+        </p>
+
+        <!-- Feature chips -->
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <div style="display: flex; align-items: center; gap: 10px; font-size: 13.5px; color: #cbd5e1;">
+            <i data-lucide="check-circle" style="color: #34d399; width: 18px; height: 18px;"></i>
+            <span>Real-time ATS resume keyword optimizer</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 10px; font-size: 13.5px; color: #cbd5e1;">
+            <i data-lucide="check-circle" style="color: #22d3ee; width: 18px; height: 18px;"></i>
+            <span>Engineering velocity and commit quality scan</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 10px; font-size: 13.5px; color: #cbd5e1;">
+            <i data-lucide="check-circle" style="color: #a855f7; width: 18px; height: 18px;"></i>
+            <span>Technical interview AI mock simulations</span>
+          </div>
+        </div>
+      </div>
+
+
+    </div>
+
+    <!-- Right Login Form -->
+    <div class="auth-right-form">
+      
+      <div style="margin-bottom: 24px;">
+        <h1 style="font-size: 26px; font-weight: 700; margin-bottom: 6px;">Sign In</h1>
+        <p class="body-text" style="font-size: 14px;">Enter your credentials to access your dashboard.</p>
+      </div>
+
+      <!-- Error Alert -->
+      <div class="auth-alert-error" id="login-error-alert" role="alert">
+        <i data-lucide="alert-circle" style="width: 16px; height: 16px; flex-shrink: 0;"></i>
+        <span id="login-error-text">Invalid email or password.</span>
+      </div>
+
+      <form id="auth-login-form">
+        
+        <div class="form-group">
+          <label class="form-label" for="login-email">Email Address</label>
+          <input type="email" id="login-email" class="form-input" placeholder="your@email.com" required autocomplete="email" />
+        </div>
+
+        <div class="form-group">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+            <label class="form-label" for="login-password" style="margin-bottom: 0;">Password</label>
+            <a href="forgot-password.html" style="font-size: 12px; color: var(--color-cyan); text-decoration: none;">Forgot password?</a>
+          </div>
+          <div class="password-wrapper">
+            <input type="password" id="login-password" class="form-input" placeholder="••••••••" required autocomplete="current-password" />
+            <button type="button" class="password-toggle-btn" id="toggle-password-btn" aria-label="Toggle password visibility">
+              <i data-lucide="eye" style="width: 16px; height: 16px;"></i>
+            </button>
+          </div>
+        </div>
+
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px;">
+          <label style="display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: #94a3b8; cursor: pointer;">
+            <input type="checkbox" id="login-remember" checked style="accent-color: var(--color-indigo); width: 16px; height: 16px;" />
+            <span>Remember me for 30 days</span>
+          </label>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-full" id="btn-submit-login">
+          <span>Sign In</span>
+          <i data-lucide="arrow-right" style="width: 16px; height: 16px;"></i>
+        </button>
+
+        <div style="display: flex; align-items: center; gap: 14px; margin: 20px 0;">
+          <div style="flex: 1; height: 1px; background: rgba(255, 255, 255, 0.08);"></div>
+          <span style="font-size: 12px; color: var(--color-text-muted);">OR</span>
+          <div style="flex: 1; height: 1px; background: rgba(255, 255, 255, 0.08);"></div>
+        </div>
+
+        <button type="button" class="btn btn-secondary w-full" id="btn-google-login">
+          <svg width="18" height="18" viewBox="0 0 24 24">
+            <path fill="#EA4335" d="M12 5c1.7 0 3 .6 4 1.5l3-3C17.2 1.8 14.8 1 12 1 7.5 1 3.7 3.6 1.9 7.3l3.7 2.9C6.5 7.4 9 5 12 5z"/>
+            <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.6h6.5c-.3 1.5-1.1 2.8-2.4 3.7l3.7 2.9c2.2-2 3.7-5 3.7-8.9z"/>
+            <path fill="#FBBC05" d="M5.6 14.8c-.2-.7-.4-1.5-.4-2.3 0-.8.2-1.6.4-2.3L1.9 7.3C.7 9.7 0 12 0 12s.7 2.3 1.9 4.7l3.7-1.9z"/>
+            <path fill="#34A853" d="M12 23c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3 0-5.5-2.4-6.4-5.2L1.9 16c1.8 3.7 5.6 7 10.1 7z"/>
+          </svg>
+          <span>Continue with Google</span>
+        </button>
+
+        <p style="text-align: center; font-size: 13.5px; color: var(--color-text-secondary); margin-top: 24px;">
+          Don't have an account? <a href="register.html" style="color: var(--color-cyan); font-weight: 600; text-decoration: none;">Create an account</a>
+        </p>
+
+      </form>
+    </div>
+
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) window.lucide.createIcons();
+
+      // Check if user is already authenticated
+      if (window.authManager && window.authManager.isAuthenticated()) {
+        window.location.replace('/dashboard.html');
+        return;
+      }
+
+      const form = document.getElementById('auth-login-form');
+      const emailInput = document.getElementById('login-email');
+      const passwordInput = document.getElementById('login-password');
+      const rememberInput = document.getElementById('login-remember');
+      const submitBtn = document.getElementById('btn-submit-login');
+      const googleBtn = document.getElementById('btn-google-login');
+      const errorAlert = document.getElementById('login-error-alert');
+      const errorText = document.getElementById('login-error-text');
+      const togglePwBtn = document.getElementById('toggle-password-btn');
+
+      // Password toggle
+      togglePwBtn.addEventListener('click', () => {
+        const isPw = passwordInput.type === 'password';
+        passwordInput.type = isPw ? 'text' : 'password';
+        togglePwBtn.innerHTML = isPw 
+          ? '<i data-lucide="eye-off" style="width: 16px; height: 16px;"></i>' 
+          : '<i data-lucide="eye" style="width: 16px; height: 16px;"></i>';
+        if (window.lucide) window.lucide.createIcons();
+      });
+
+      // Submit Login
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        errorAlert.style.display = 'none';
+
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = `
+          <span style="display:inline-block; animation: spin 1s linear infinite; margin-right: 8px;">◌</span>
+          <span>Signing in...</span>
+        `;
+
+        try {
+          await window.authManager.login(
+            emailInput.value,
+            passwordInput.value,
+            rememberInput.checked
+          );
+          window.location.replace('/dashboard.html');
+        } catch (err) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = `<span>Sign In</span> <i data-lucide="arrow-right" style="width: 16px; height: 16px;"></i>`;
+          if (window.lucide) window.lucide.createIcons();
+          errorText.textContent = err.message || 'Invalid email or password.';
+          errorAlert.style.display = 'flex';
+        }
+      });
+
+      // Google Login
+      googleBtn.addEventListener('click', async () => {
+        googleBtn.disabled = true;
+        googleBtn.innerHTML = `<span>Connecting Google Auth...</span>`;
+        try {
+          await window.authManager.loginWithGoogle();
+          window.location.replace('/dashboard.html');
+        } catch (err) {
+          googleBtn.disabled = false;
+          googleBtn.innerHTML = `<span>Continue with Google</span>`;
+        }
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account - Codefolio AI</title>
+  <meta name="description" content="Join thousands of developers optimizing their careers with Codefolio AI." />
+  <meta name="theme-color" content="#030712" />
+
+  <!-- Fonts & Styles -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/universe.css" />
+  <link rel="stylesheet" href="css/glass.css" />
+  <link rel="stylesheet" href="css/modals.css" />
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script type="module" src="js/auth.js"></script>
+
+  <style>
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #030712;
+      color: #f8fafc;
+      overflow-x: hidden;
+      padding: 32px 16px;
+    }
+
+    .auth-container {
+      width: 100%;
+      max-width: 1080px;
+      min-height: 640px;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      background: rgba(10, 16, 32, 0.85);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(99, 102, 241, 0.25);
+      border-radius: var(--radius-xl);
+      box-shadow: 0 25px 60px -10px rgba(0, 0, 0, 0.85), 0 0 40px rgba(99, 102, 241, 0.15);
+      overflow: hidden;
+      position: relative;
+      z-index: 2;
+    }
+
+    @media (max-width: 860px) {
+      .auth-container {
+        grid-template-columns: 1fr;
+        max-width: 520px;
+      }
+      .auth-left-brand {
+        display: none !important;
+      }
+    }
+
+    .auth-left-brand {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(9, 14, 29, 0.98) 100%);
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .auth-right-form {
+      padding: 40px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: rgba(8, 13, 27, 0.8);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .auth-alert-error {
+      background: rgba(244, 63, 94, 0.12);
+      border: 1px solid rgba(244, 63, 94, 0.35);
+      color: #fb7185;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      margin-bottom: 18px;
+      display: none;
+      align-items: center;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cosmic-nebula-glow glow-top-right" aria-hidden="true"></div>
+  <div class="cosmic-nebula-glow glow-bottom-right" aria-hidden="true"></div>
+
+  <main class="auth-container">
+    
+    <!-- Left Branding Panel -->
+    <div class="auth-left-brand">
+      <div>
+        <a href="/" class="brand-logo" style="margin-bottom: 32px; display: inline-flex;">
+          <div class="logo-glyph">
+            <i data-lucide="hexagon" style="width: 20px; height: 20px;"></i>
+          </div>
+          <span>Codefolio<span style="color: var(--color-cyan);">.AI</span></span>
+        </a>
+
+        <div class="eyebrow-badge" style="margin-bottom: 16px;">FAST ONBOARDING</div>
+        <h2 style="font-size: 32px; font-weight: 800; line-height: 1.2; margin-bottom: 14px;">
+          Build Your Career <br /><span class="text-gradient">with AI Intelligence</span>
+        </h2>
+        <p class="body-text" style="font-size: 14.5px; line-height: 1.6; color: #94a3b8; margin-bottom: 24px;">
+          Join an elite network of engineers evaluating ATS scores, optimizing GitHub repositories, and generating personalized career progression roadmaps.
+        </p>
+
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <div style="display: flex; align-items: center; gap: 10px; font-size: 13.5px; color: #cbd5e1;">
+            <i data-lucide="shield-check" style="color: #34d399; width: 18px; height: 18px;"></i>
+            <span>SOC-2 certified zero-retention analysis</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 10px; font-size: 13.5px; color: #cbd5e1;">
+            <i data-lucide="zap" style="color: #22d3ee; width: 18px; height: 18px;"></i>
+            <span>Immediate dashboard access in 30 seconds</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 10px; font-size: 13.5px; color: #cbd5e1;">
+            <i data-lucide="star" style="color: #f59e0b; width: 18px; height: 18px;"></i>
+            <span>Pro tier 7-day trial automatically unlocked</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="font-size: 12.5px; color: #64748b;">
+        Protected by 256-bit encryption. No credit card required.
+      </div>
+    </div>
+
+    <!-- Right Registration Form -->
+    <div class="auth-right-form">
+      
+      <div style="margin-bottom: 20px;">
+        <h1 style="font-size: 26px; font-weight: 700; margin-bottom: 4px;">Create Developer Account</h1>
+        <p class="body-text" style="font-size: 14px;">Start optimizing your technical career signals.</p>
+      </div>
+
+      <!-- Error Alert -->
+      <div class="auth-alert-error" id="register-error-alert" role="alert">
+        <i data-lucide="alert-circle" style="width: 16px; height: 16px; flex-shrink: 0;"></i>
+        <span id="register-error-text">Please verify form fields.</span>
+      </div>
+
+      <form id="auth-register-form">
+        
+        <div class="form-group">
+          <label class="form-label" for="reg-name">Full Name</label>
+          <input type="text" id="reg-name" class="form-input" placeholder="e.g. John Doe" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="reg-email">Work Email</label>
+          <input type="email" id="reg-email" class="form-input" placeholder="developer@company.com" required autocomplete="email" />
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+          <div class="form-group">
+            <label class="form-label" for="reg-role">Target Role</label>
+            <select id="reg-role" class="form-select">
+              <option value="Senior Full Stack Engineer" selected>Senior Full Stack</option>
+              <option value="Senior Frontend Engineer">Senior Frontend</option>
+              <option value="Senior Backend Engineer">Senior Backend</option>
+              <option value="Platform / DevOps Engineer">DevOps / Platform</option>
+              <option value="Staff Systems Architect">Staff Architect</option>
+              <option value="Machine Learning Engineer">ML / AI Engineer</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reg-level">Experience Level</label>
+            <select id="reg-level" class="form-select">
+              <option value="Junior">Junior (0-2 yrs)</option>
+              <option value="Mid-Level">Mid-Level (3-5 yrs)</option>
+              <option value="Senior" selected>Senior (5-8 yrs)</option>
+              <option value="Staff/Principal">Staff / Principal (8+ yrs)</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+          <div class="form-group">
+            <label class="form-label" for="reg-password">Password</label>
+            <input type="password" id="reg-password" class="form-input" placeholder="Min. 6 chars" required autocomplete="new-password" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reg-confirm-password">Confirm Password</label>
+            <input type="password" id="reg-confirm-password" class="form-input" placeholder="Repeat password" required autocomplete="new-password" />
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-full" id="btn-submit-register" style="margin-top: 8px;">
+          <span>Create Account</span>
+          <i data-lucide="arrow-right" style="width: 16px; height: 16px;"></i>
+        </button>
+
+        <p style="text-align: center; font-size: 13.5px; color: var(--color-text-secondary); margin-top: 20px;">
+          Already have an account? <a href="login.html" style="color: var(--color-cyan); font-weight: 600; text-decoration: none;">Sign in</a>
+        </p>
+
+      </form>
+    </div>
+
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) window.lucide.createIcons();
+
+      if (window.authManager && window.authManager.isAuthenticated()) {
+        window.location.replace('/dashboard.html');
+        return;
+      }
+
+      const form = document.getElementById('auth-register-form');
+      const nameInput = document.getElementById('reg-name');
+      const emailInput = document.getElementById('reg-email');
+      const roleInput = document.getElementById('reg-role');
+      const levelInput = document.getElementById('reg-level');
+      const passwordInput = document.getElementById('reg-password');
+      const confirmInput = document.getElementById('reg-confirm-password');
+      const submitBtn = document.getElementById('btn-submit-register');
+      const errorAlert = document.getElementById('register-error-alert');
+      const errorText = document.getElementById('register-error-text');
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        errorAlert.style.display = 'none';
+
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = `
+          <span style="display:inline-block; animation: spin 1s linear infinite; margin-right: 8px;">◌</span>
+          <span>Creating account...</span>
+        `;
+
+        try {
+          await window.authManager.register({
+            name: nameInput.value,
+            email: emailInput.value,
+            role: roleInput.value,
+            level: levelInput.value,
+            password: passwordInput.value,
+            confirmPassword: confirmInput.value
+          });
+
+          window.location.replace('/dashboard.html');
+        } catch (err) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = `<span>Create Account</span> <i data-lucide="arrow-right" style="width: 16px; height: 16px;"></i>`;
+          if (window.lucide) window.lucide.createIcons();
+          errorText.textContent = err.message || 'Registration failed.';
+          errorAlert.style.display = 'flex';
+        }
+      });
+    });
+  </script>
+</body>
+</html>

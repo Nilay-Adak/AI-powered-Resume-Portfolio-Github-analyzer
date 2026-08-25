@@ -1,0 +1,15 @@
+{
+  "name": "codefolio-ai",
+  "version": "1.0.0",
+  "description": "Codefolio AI - AI-Powered Career Intelligence for Developers",
+  "scripts": {
+    "start": "node backend/server.js",
+    "server": "node backend/server.js",
+    "dev": "node --watch backend/server.js",
+    "killport": "npx -y kill-port 5000",
+    "fresh": "npx -y kill-port 5000 && node --watch backend/server.js"
+  },
+  "devDependencies": {
+    "vite": "^6.2.0"
+  }
+}

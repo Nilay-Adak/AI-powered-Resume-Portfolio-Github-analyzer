@@ -1,0 +1,13 @@
+{
+  "name": "codefolio-frontend",
+  "version": "1.0.0",
+  "description": "Codefolio AI Frontend Client",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^6.2.0"
+  }
+}

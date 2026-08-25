@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Audit & Analysis History - Codefolio AI</title>
+  <meta name="description" content="Audit trail and historical analyses stored in MongoDB Atlas." />
+  <meta name="theme-color" content="#060812" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Core Stylesheets -->
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/universe.css" />
+  <link rel="stylesheet" href="css/glass.css" />
+  <link rel="stylesheet" href="css/dashboard-app.css" />
+  <link rel="stylesheet" href="css/modals.css" />
+
+  <!-- Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="js/auth.js"></script>
+
+  <style>
+    .history-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 20px 24px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.2s;
+    }
+    .history-card:hover {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(99, 102, 241, 0.3);
+      transform: translateY(-2px);
+    }
+    .history-type-badge {
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .type-resume { background: rgba(99, 102, 241, 0.15); color: #818cf8; border: 1px solid rgba(99, 102, 241, 0.3); }
+    .type-github { background: rgba(168, 85, 247, 0.15); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.3); }
+    .type-portfolio { background: rgba(6, 182, 212, 0.15); color: #22d3ee; border: 1px solid rgba(6, 182, 212, 0.3); }
+    .type-coding { background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3); }
+  </style>
+</head>
+<body class="dashboard-app">
+
+  <div class="app-container">
+
+    <!-- Sidebar Navigation -->
+    <aside class="app-sidebar">
+      <div class="sidebar-brand">
+        <a href="dashboard.html" class="brand-wrapper">
+          <div class="brand-icon">
+            <i data-lucide="hexagon" style="width: 20px; height: 20px;"></i>
+          </div>
+          <div class="brand-text-block">
+            <span class="brand-name">Codefolio<span style="color: var(--dash-cyan);">.AI</span></span>
+            <span class="brand-status-chip">
+              <span class="status-dot-pulse"></span>
+              <span>MongoDB Atlas</span>
+            </span>
+          </div>
+        </a>
+      </div>
+
+      <nav class="sidebar-menu">
+        <div class="menu-section">
+          <div class="menu-section-label">Navigation</div>
+          <a href="dashboard.html" class="sidebar-nav-item">
+            <i data-lucide="layout-dashboard"></i>
+            <span>Dashboard</span>
+          </a>
+          <a href="chat.html" class="sidebar-nav-item">
+            <i data-lucide="message-square"></i>
+            <span>AI Career Chat</span>
+          </a>
+          <a href="history.html" class="sidebar-nav-item active">
+            <i data-lucide="history"></i>
+            <span>Audit History</span>
+          </a>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button onclick="window.authManager.logout()" class="btn btn-glass btn-sm" style="width: 100%; justify-content: center;">
+          <i data-lucide="log-out" style="width: 14px; height: 14px;"></i>
+          <span>Sign Out</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-main-content" style="padding: 32px 40px;">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 28px;">
+        <div>
+          <h1 style="font-size: 26px; font-weight: 800; color: #f8fafc; margin-bottom: 6px;">Analysis & Audit History</h1>
+          <p style="font-size: 14px; color: #94a3b8;">All AI analyses and scores saved securely in MongoDB Atlas.</p>
+        </div>
+        <div style="display: flex; gap: 10px;">
+          <select id="type-filter" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); color: #f8fafc; padding: 8px 14px; border-radius: 10px; font-family: inherit; font-size: 13px;">
+            <option value="">All Categories</option>
+            <option value="resume">Resume Analysis</option>
+            <option value="github">GitHub Insights</option>
+            <option value="portfolio">Portfolio Audits</option>
+            <option value="coding">Coding Profiles</option>
+          </select>
+          <a href="dashboard.html" class="btn btn-glass btn-sm" style="text-decoration: none;">
+            <i data-lucide="plus" style="width: 14px; height: 14px;"></i>
+            <span>New Analysis</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- History List -->
+      <div id="history-container">
+        <div style="text-align: center; padding: 60px 20px; color: #64748b;">
+          <i data-lucide="loader-2" class="spin" style="width: 32px; height: 32px; margin-bottom: 12px;"></i>
+          <p>Loading your analysis records from MongoDB...</p>
+        </div>
+      </div>
+
+      <!-- Pagination Controls -->
+      <div id="pagination-controls" style="display: flex; justify-content: center; gap: 12px; margin-top: 32px; display: none;">
+        <button id="prev-page-btn" class="btn btn-glass btn-sm" disabled>Previous</button>
+        <span id="page-indicator" style="align-self: center; font-size: 13px; color: #94a3b8;">Page 1 of 1</span>
+        <button id="next-page-btn" class="btn btn-glass btn-sm" disabled>Next</button>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/history-app.js"></script>
+  <script>
+    if (window.lucide) window.lucide.createIcons();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard - Codefolio AI Developer Command Center</title>
+  <meta name="description" content="AI-powered career intelligence and developer profile optimization dashboard." />
+  <meta name="theme-color" content="#060812" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Core Stylesheets -->
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/universe.css" />
+  <link rel="stylesheet" href="css/glass.css" />
+  <link rel="stylesheet" href="css/dashboard-app.css" />
+  <link rel="stylesheet" href="css/modals.css" />
+
+  <!-- Icons & Libraries -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="js/auth.js"></script>
+</head>
+<body class="dashboard-app">
+
+  <!-- Mobile Backdrop -->
+  <div id="dash-mobile-backdrop" class="drawer-backdrop" aria-hidden="true"></div>
+
+  <div class="app-container">
+
+    <!-- =======================================================================
+         1. FIXED COLLAPSIBLE SIDEBAR
+         ======================================================================= -->
+    <aside class="app-sidebar" id="app-sidebar">
+
+      <!-- Brand Area -->
+      <div class="sidebar-brand">
+        <a href="#overview" class="brand-wrapper">
+          <div class="brand-icon">
+            <i data-lucide="hexagon" style="width: 20px; height: 20px;"></i>
+          </div>
+          <div class="brand-text-block">
+            <span class="brand-name">Codefolio<span style="color: var(--dash-cyan);">.AI</span></span>
+            <span class="brand-status-chip">
+              <span class="status-dot-pulse"></span>
+              <span>AI Workspace</span>
+            </span>
+          </div>
+        </a>
+        <button class="sidebar-toggle-btn" id="sidebar-toggle-btn" aria-label="Toggle Sidebar">
+          <i data-lucide="chevron-left" style="width: 16px; height: 16px;"></i>
+        </button>
+      </div>
+
+      <!-- Navigation Sections -->
+      <nav class="sidebar-menu" role="navigation" aria-label="Dashboard Menu">
+
+        <!-- Section: MAIN -->
+        <div class="menu-section">
+          <div class="menu-section-label">Main</div>
+          <a href="#overview" class="sidebar-nav-item active" data-route="overview">
+            <i data-lucide="layout-dashboard"></i>
+            <span>Overview</span>
+            <span class="sidebar-tooltip">Overview</span>
+          </a>
+          <a href="#resume-analysis" class="sidebar-nav-item" data-route="resume-analysis">
+            <i data-lucide="file-text"></i>
+            <span>Resume Analysis</span>
+            <span class="sidebar-tooltip">Resume Analysis</span>
+          </a>
+          <a href="#github-insights" class="sidebar-nav-item" data-route="github-insights">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink: 0;">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path>
+            </svg>
+            <span>GitHub Insights</span>
+            <span class="sidebar-tooltip">GitHub Insights</span>
+          </a>
+          <a href="#coding-profiles" class="sidebar-nav-item" data-route="coding-profiles">
+            <i data-lucide="terminal"></i>
+            <span>Coding Profiles</span>
+            <span class="sidebar-tooltip">Coding Profiles</span>
+          </a>
+          <a href="#portfolio-review" class="sidebar-nav-item" data-route="portfolio-review">
+            <i data-lucide="briefcase"></i>
+            <span>Portfolio Review</span>
+            <span class="sidebar-tooltip">Portfolio Review</span>
+          </a>
+        </div>
+
+        <!-- Section: AI & CAREER -->
+        <div class="menu-section">
+          <div class="menu-section-label">AI & Career</div>
+          <a href="chat.html" class="sidebar-nav-item" style="border-left: 2px solid #06b6d4;">
+            <i data-lucide="message-square" style="color: #06b6d4;"></i>
+            <span>AI Career Chat</span>
+            <span class="sidebar-tooltip">AI Career Chat</span>
+          </a>
+          <a href="history.html" class="sidebar-nav-item">
+            <i data-lucide="history"></i>
+            <span>Audit History</span>
+            <span class="sidebar-tooltip">Audit History</span>
+          </a>
+          <a href="#ai-tools" class="sidebar-nav-item" data-route="ai-tools">
+            <i data-lucide="sparkles"></i>
+            <span>AI Tools</span>
+            <span class="sidebar-tooltip">AI Tools</span>
+          </a>
+          <a href="#career-roadmap" class="sidebar-nav-item" data-route="career-roadmap">
+            <i data-lucide="map"></i>
+            <span>Career Roadmap</span>
+            <span class="sidebar-tooltip">Career Roadmap</span>
+          </a>
+          <a href="#mock-interview" class="sidebar-nav-item" data-route="mock-interview">
+            <i data-lucide="mic"></i>
+            <span>Mock Interview</span>
+            <span class="sidebar-tooltip">Mock Interview</span>
+          </a>
+          <a href="#ai-reports" class="sidebar-nav-item" data-route="ai-reports">
+            <i data-lucide="file-bar-chart"></i>
+            <span>AI Reports</span>
+            <span class="sidebar-tooltip">AI Reports</span>
+          </a>
+        </div>
+
+        <!-- Section: ACCOUNT -->
+        <div class="menu-section">
+          <div class="menu-section-label">Account</div>
+          <a href="#settings" class="sidebar-nav-item" data-route="settings">
+            <i data-lucide="settings"></i>
+            <span>Settings</span>
+            <span class="sidebar-tooltip">Settings</span>
+          </a>
+        </div>
+
+      </nav>
+
+      <!-- Sidebar Footer -->
+      <div class="sidebar-footer">
+
+        <!-- User Profile Quick Card -->
+        <a href="#settings" class="sidebar-user-widget" data-route="settings" style="display: flex; align-items: center; gap: 10px; padding: 8px 10px; margin-bottom: 8px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.07); border-radius: 8px; color: #f8fafc; text-decoration: none; transition: all 0.2s;">
+          <div class="user-avatar-circle dynamic-user-avatar" style="width: 28px; height: 28px; font-size: 11px; flex-shrink: 0;">?</div>
+          <div style="flex: 1; min-width: 0; line-height: 1.2;">
+            <div class="dynamic-user-name" style="font-size: 12px; font-weight: 700; color: #f8fafc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">User</div>
+            <div class="dynamic-user-plan" style="font-size: 10px; color: var(--dash-cyan); margin-top: 1px;">Pro Plan</div>
+          </div>
+          <i data-lucide="settings" style="width: 13px; height: 13px; color: #64748b; flex-shrink: 0;"></i>
+        </a>
+
+        <!-- GitHub Integration Quick Link -->
+        <a href="#github-insights" class="sidebar-github-link" data-route="github-insights" style="display: flex; align-items: center; gap: 8px; padding: 7px 10px; margin-bottom: 8px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.07); border-radius: 8px; color: #94a3b8; font-size: 11.5px; text-decoration: none; transition: all 0.2s;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path>
+          </svg>
+          <span style="font-weight: 500;">GitHub Synced</span>
+          <span style="margin-left: auto; width: 6px; height: 6px; border-radius: 50%; background: #22c55e;"></span>
+        </a>
+
+        <!-- Live AI Status Widget -->
+        <div class="ai-engine-widget">
+          <div style="width: 28px; height: 28px; border-radius: 6px; background: rgba(34, 197, 94, 0.1); color: #22c55e; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+            <i data-lucide="cpu" style="width: 15px; height: 15px;"></i>
+          </div>
+          <div class="ai-engine-info">
+            <div class="ai-engine-title">
+              <span>AI Engine</span>
+              <span class="status-dot-pulse"></span>
+            </div>
+            <div class="ai-engine-sub">Ready to analyze</div>
+          </div>
+        </div>
+
+        <a href="#help" class="sidebar-nav-item" data-route="help" style="font-size: 13px;">
+          <i data-lucide="help-circle"></i>
+          <span>Help & Support</span>
+          <span class="sidebar-tooltip">Help & Support</span>
+        </a>
+
+        <button class="sidebar-nav-item logout-trigger-btn" style="font-size: 13px; color: #f43f5e;">
+          <i data-lucide="log-out" style="color: #f43f5e;"></i>
+          <span>Logout</span>
+          <span class="sidebar-tooltip">Logout</span>
+        </button>
+
+      </div>
+
+    </aside>
+
+    <!-- =======================================================================
+         2. MAIN DASHBOARD WORKSPACE
+         ======================================================================= -->
+    <div class="app-main">
+
+      <!-- Top Header -->
+      <header class="app-header">
+        <div style="display: flex; align-items: center; gap: 14px;">
+          <button id="dash-mobile-menu-btn" class="mobile-menu-btn" style="display: none;" aria-label="Open Mobile Menu">
+            <i data-lucide="menu" style="width: 20px; height: 20px;"></i>
+          </button>
+          <div class="header-title-block">
+            <h1 class="header-title" id="header-active-title">Dashboard Overview</h1>
+            <span class="header-subtitle" id="header-active-subtitle">Welcome to your AI-powered career intelligence workspace.</span>
+          </div>
+        </div>
+
+        <div class="header-actions">
+
+          <!-- Quick Theme Switcher Pill -->
+          <div class="header-theme-switcher" style="display: flex; align-items: center; gap: 6px; padding: 4px 8px; background: rgba(255, 255, 255, 0.04); border: 1px solid var(--dash-border); border-radius: 9999px; backdrop-filter: blur(12px);">
+            <button class="dash-theme-opt-btn theme-opt-btn theme-opt-cosmic active" data-theme-val="cosmic" title="Cosmic Aurora (Indigo & Cyan)"></button>
+            <button class="dash-theme-opt-btn theme-opt-btn theme-opt-cyber" data-theme-val="cyber" title="Cyber Emerald (Neon Matrix)"></button>
+            <button class="dash-theme-opt-btn theme-opt-btn theme-opt-supernova" data-theme-val="supernova" title="Supernova Magenta (Neo Tokyo)"></button>
+            <button class="dash-theme-opt-btn theme-opt-btn theme-opt-solar" data-theme-val="solar" title="Solar Amber (Titanium Gold)"></button>
+          </div>
+
+          <!-- Global Search -->
+          <div class="global-search-bar" id="global-search-trigger">
+            <i data-lucide="search" style="width: 14px; height: 14px;"></i>
+            <span>Search tools...</span>
+            <span class="search-kbd-badge">⌘K</span>
+          </div>
+
+          <!-- Notification Bell -->
+          <button class="header-notif-btn" id="header-notif-btn" aria-label="Notifications">
+            <i data-lucide="bell" style="width: 16px; height: 16px;"></i>
+            <span class="notif-badge-pill"></span>
+          </button>
+
+          <!-- Notifications Dropdown -->
+          <div class="header-dropdown-menu" id="header-notif-dropdown" style="width: 320px; right: 80px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 6px 8px 10px; border-bottom: 1px solid rgba(255,255,255,0.06);">
+              <span style="font-size: 13px; font-weight: 700; color: #f8fafc;">Notifications</span>
+              <button id="dash-mark-read-btn" style="background: none; border: none; font-size: 11px; color: var(--dash-cyan); cursor: pointer;">Mark all read</button>
+            </div>
+            <div style="padding: 8px 0; display: flex; flex-direction: column; gap: 2px;">
+              <div class="dropdown-item" style="align-items: flex-start; gap: 10px;">
+                <i data-lucide="info" style="color: #6366f1; width: 15px; margin-top: 2px; flex-shrink: 0;"></i>
+                <div>
+                  <div style="font-size: 12.5px; color: #f8fafc; font-weight: 600;">Run your first analysis</div>
+                  <div style="font-size: 11px; color: #475569;">Upload resume or analyze your GitHub to get started</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- User Profile Chip -->
+          <div class="header-user-chip" id="header-user-chip">
+            <div class="user-avatar-circle dynamic-user-avatar">?</div>
+            <div class="user-text-info">
+              <span class="user-name-text dynamic-user-name">Loading...</span>
+              <span class="user-plan-text dynamic-user-plan">Pro Plan</span>
+            </div>
+            <i data-lucide="chevron-down" style="width: 13px; height: 13px; color: #475569;"></i>
+          </div>
+
+          <!-- Profile Dropdown -->
+          <div class="header-dropdown-menu" id="header-user-dropdown">
+            <div style="padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,0.06); margin-bottom: 4px; display: flex; align-items: center; gap: 10px;">
+              <div class="user-avatar-circle dynamic-user-avatar" style="width: 36px; height: 36px; font-size: 13px; flex-shrink: 0; border: 1.5px solid rgba(34, 211, 238, 0.4);">?</div>
+              <div style="min-width: 0; flex: 1;">
+                <div style="font-size: 13.5px; font-weight: 700; color: #ffffff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" class="dynamic-user-name">User</div>
+                <div style="font-size: 11.5px; color: #94a3b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" class="dynamic-user-email">—</div>
+              </div>
+            </div>
+            <a href="#settings" class="dropdown-item dropdown-nav-item" data-route="settings"><i data-lucide="user" style="width: 14px;"></i> Profile & Account</a>
+            <button class="dropdown-item" id="dropdown-change-photo-btn" style="width: 100%; background: none; border: none; font-family: inherit; font-size: 13px; text-align: left; cursor: pointer;"><i data-lucide="camera" style="width: 14px;"></i> Change Profile Photo</button>
+            <a href="#settings" class="dropdown-item dropdown-nav-item" data-route="settings"><i data-lucide="credit-card" style="width: 14px;"></i> Subscription & Billing</a>
+            <a href="#help" class="dropdown-item dropdown-nav-item" data-route="help"><i data-lucide="help-circle" style="width: 14px;"></i> Help Center</a>
+            <div class="dropdown-divider"></div>
+            <button class="dropdown-item danger logout-trigger-btn"><i data-lucide="log-out" style="width: 14px;"></i> Log Out</button>
+          </div>
+
+        </div>
+      </header>
+
+      <!-- View Router Container -->
+      <main class="app-view-container">
+
+        <!-- ===================================================================
+             VIEW 1: DASHBOARD OVERVIEW
+             =================================================================== -->
+        <section class="app-view-page active" id="view-overview">
+
+          <!-- Developer Profile Hero Banner -->
+          <div class="dash-card-box overview-profile-hero" style="margin-bottom: 20px; padding: 20px 24px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; background: linear-gradient(135deg, rgba(30, 41, 75, 0.45) 0%, rgba(15, 23, 42, 0.6) 100%); border: 1px solid rgba(99, 102, 241, 0.25);">
+            <div style="display: flex; align-items: center; gap: 18px;">
+              <div style="position: relative; cursor: pointer;" id="hero-avatar-trigger" title="Click to upload profile picture">
+                <div class="user-avatar-circle dynamic-user-avatar overview-hero-avatar" style="width: 58px; height: 58px; font-size: 20px; border: 2px solid rgba(34, 211, 238, 0.5); box-shadow: 0 0 16px rgba(99, 102, 241, 0.35);">?</div>
+                <span class="status-dot-pulse" style="position: absolute; bottom: 0; right: 0; width: 10px; height: 10px; background: #22c55e; border: 2px solid #0b0f19;"></span>
+                <div style="position: absolute; bottom: -2px; right: -2px; width: 22px; height: 22px; border-radius: 50%; background: var(--dash-cyan); color: #0b0f19; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 5px rgba(0,0,0,0.5);">
+                  <i data-lucide="camera" style="width: 11px; height: 11px;"></i>
+                </div>
+              </div>
+              <div>
+                <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                  <h2 style="font-size: 18px; font-weight: 700; color: #f8fafc; margin: 0;">Welcome back, <span class="dynamic-user-name">Developer</span></h2>
+                  <span class="activity-badge" style="background: rgba(34, 197, 94, 0.12); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.25);">Active Pro Member</span>
+                </div>
+                <div style="font-size: 12.5px; color: #94a3b8; margin-top: 3px;">
+                  <span class="dynamic-user-role">Senior Full Stack Engineer</span> • <span class="dynamic-user-email">developer@codefolio.ai</span>
+                </div>
+              </div>
+            </div>
+            <div style="display: flex; gap: 10px; align-items: center;">
+              <button class="btn btn-secondary btn-sm" id="btn-hero-update-photo" style="display: flex; align-items: center; gap: 6px; font-size: 12.5px;">
+                <i data-lucide="camera" style="width: 13px; height: 13px;"></i>
+                <span>Update Photo</span>
+              </button>
+              <a href="#resume-analysis" class="btn btn-primary btn-sm" data-route="resume-analysis" style="display: flex; align-items: center; gap: 6px; font-size: 12.5px;">
+                <i data-lucide="sparkles" style="width: 13px; height: 13px;"></i>
+                <span>Run New Audit</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- 4 Primary Metric Cards -->
+          <div class="overview-metrics-grid">
+
+            <!-- Card 1: ATS Score -->
+            <div class="dash-card-box metric-card-interactive clickable-module-link" data-route="resume-analysis">
+              <div class="metric-top-row">
+                <div>
+                  <span class="metric-title-text">ATS Score</span>
+                  <div class="metric-score-number" id="overview-ats-score">--</div>
+                </div>
+                <div class="mini-circular-gauge">
+                  <svg width="48" height="48" viewBox="0 0 36 36">
+                    <circle cx="18" cy="18" r="15" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="3"></circle>
+                    <circle id="gauge-ats" cx="18" cy="18" r="15" fill="none" stroke="#3b82f6" stroke-width="3" stroke-dasharray="94.2" stroke-dashoffset="94.2" stroke-linecap="round"></circle>
+                  </svg>
+                </div>
+              </div>
+              <div class="metric-status-tag tag-muted" id="tag-ats">
+                <i data-lucide="upload" style="width: 12px;"></i>
+                <span>Run Analysis</span>
+              </div>
+              <div style="font-size: 11.5px; color: #334155; margin-top: 8px;" id="sub-ats">Upload your resume to get your ATS score</div>
+            </div>
+
+            <!-- Card 2: GitHub Score -->
+            <div class="dash-card-box metric-card-interactive clickable-module-link" data-route="github-insights">
+              <div class="metric-top-row">
+                <div>
+                  <span class="metric-title-text">GitHub Score</span>
+                  <div class="metric-score-number" id="overview-github-score">--</div>
+                </div>
+                <div class="mini-circular-gauge">
+                  <svg width="48" height="48" viewBox="0 0 36 36">
+                    <circle cx="18" cy="18" r="15" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="3"></circle>
+                    <circle id="gauge-github" cx="18" cy="18" r="15" fill="none" stroke="#a855f7" stroke-width="3" stroke-dasharray="94.2" stroke-dashoffset="94.2" stroke-linecap="round"></circle>
+                  </svg>
+                </div>
+              </div>
+              <div class="metric-status-tag tag-muted" id="tag-github">
+                <svg style="width:12px;height:12px;flex-shrink:0;" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.335-1.755-1.335-1.755-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/></svg>
+                <span>Connect GitHub</span>
+              </div>
+              <div style="font-size: 11.5px; color: #334155; margin-top: 8px;" id="sub-github">Scan your GitHub profile to get insights</div>
+            </div>
+
+            <!-- Card 3: Coding Skill -->
+            <div class="dash-card-box metric-card-interactive clickable-module-link" data-route="coding-profiles">
+              <div class="metric-top-row">
+                <div>
+                  <span class="metric-title-text">Coding Skill</span>
+                  <div class="metric-score-number" id="overview-coding-score">--</div>
+                </div>
+                <div class="mini-circular-gauge">
+                  <svg width="48" height="48" viewBox="0 0 36 36">
+                    <circle cx="18" cy="18" r="15" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="3"></circle>
+                    <circle id="gauge-coding" cx="18" cy="18" r="15" fill="none" stroke="#f97316" stroke-width="3" stroke-dasharray="94.2" stroke-dashoffset="94.2" stroke-linecap="round"></circle>
+                  </svg>
+                </div>
+              </div>
+              <div class="metric-status-tag tag-muted" id="tag-coding">
+                <i data-lucide="terminal" style="width: 12px;"></i>
+                <span>Sync Profiles</span>
+              </div>
+              <div style="font-size: 11.5px; color: #334155; margin-top: 8px;" id="sub-coding">Sync LeetCode & Codeforces to score</div>
+            </div>
+
+            <!-- Card 4: Career Readiness -->
+            <div class="dash-card-box metric-card-interactive clickable-module-link" data-route="career-roadmap">
+              <div class="metric-top-row">
+                <div>
+                  <span class="metric-title-text">Career Readiness</span>
+                  <div class="metric-score-number" id="overview-career-score">--</div>
+                </div>
+                <div class="mini-circular-gauge">
+                  <svg width="48" height="48" viewBox="0 0 36 36">
+                    <circle cx="18" cy="18" r="15" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="3"></circle>
+                    <circle id="gauge-career" cx="18" cy="18" r="15" fill="none" stroke="#22c55e" stroke-width="3" stroke-dasharray="94.2" stroke-dashoffset="94.2" stroke-linecap="round"></circle>
+                  </svg>
+                </div>
+              </div>
+              <div class="metric-status-tag tag-muted" id="tag-career">
+                <i data-lucide="trending-up" style="width: 12px;"></i>
+                <span>Not Yet Scored</span>
+              </div>
+              <div style="font-size: 11.5px; color: #334155; margin-top: 8px;" id="sub-career">Complete analyses to calculate readiness</div>
+            </div>
+
+          </div>
+
+          <!-- Charts Split Grid -->
+          <div class="charts-split-grid">
+
+            <!-- Career Growth Chart -->
+            <div class="dash-card-box">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px;">
+                <div>
+                  <h3 style="font-size: 15px; font-weight: 700; color: #f8fafc;">Career Growth Trajectory</h3>
+                  <p style="font-size: 12px; color: #475569;">Multi-signal score progression across analyses.</p>
+                </div>
+                <div style="display: flex; gap: 4px; background: rgba(255,255,255,0.03); padding: 4px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.06);">
+                  <button class="growth-period-btn" data-period="7d" style="background: none; border: none; color: #475569; padding: 4px 10px; font-size: 11px; border-radius: 4px; cursor: pointer; font-family: var(--font-family);">7 Days</button>
+                  <button class="growth-period-btn" data-period="30d" style="background: none; border: none; color: #475569; padding: 4px 10px; font-size: 11px; border-radius: 4px; cursor: pointer; font-family: var(--font-family);">30 Days</button>
+                  <button class="growth-period-btn" data-period="3m" style="background: none; border: none; color: #475569; padding: 4px 10px; font-size: 11px; border-radius: 4px; cursor: pointer; font-family: var(--font-family);">3 Months</button>
+                  <button class="growth-period-btn active" data-period="6m" style="background: rgba(99,102,241,0.2); border: none; color: #a5b4fc; padding: 4px 10px; font-size: 11px; border-radius: 4px; cursor: pointer; font-family: var(--font-family);">6 Months</button>
+                  <button class="growth-period-btn" data-period="1y" style="background: none; border: none; color: #475569; padding: 4px 10px; font-size: 11px; border-radius: 4px; cursor: pointer; font-family: var(--font-family);">1 Year</button>
+                </div>
+              </div>
+
+              <!-- Chart area: empty state until analysis is run -->
+              <div id="growth-chart-wrapper" style="height: 200px; width: 100%; position: relative;">
+                <svg id="career-growth-svg" viewBox="0 0 100 100" preserveAspectRatio="none" style="width: 100%; height: 100%;"></svg>
+                <div id="growth-chart-empty" style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;">
+                  <div style="color: #1e293b; font-size: 13px; font-weight: 600;">No analysis data yet</div>
+                  <div style="color: #0f172a; font-size: 12px;">Run an analysis to see your growth chart</div>
+                </div>
+              </div>
+
+              <div id="growth-chart-labels" style="display: flex; justify-content: space-between; font-size: 11px; color: #1e293b; margin-top: 8px;"></div>
+
+              <div id="growth-chart-legend" style="display: none; justify-content: center; gap: 20px; margin-top: 16px; font-size: 11.5px; color: #64748b; flex-wrap: wrap;">
+                <div style="display: flex; align-items: center; gap: 6px;"><span style="width: 8px; height: 8px; border-radius: 50%; background: #22d3ee;"></span><span id="legend-profile">Profile Strength</span></div>
+                <div style="display: flex; align-items: center; gap: 6px;"><span style="width: 8px; height: 8px; border-radius: 50%; background: #3b82f6;"></span><span id="legend-ats">ATS Score</span></div>
+                <div style="display: flex; align-items: center; gap: 6px;"><span style="width: 8px; height: 8px; border-radius: 50%; background: #a855f7;"></span><span id="legend-github">GitHub Quality</span></div>
+                <div style="display: flex; align-items: center; gap: 6px;"><span style="width: 8px; height: 8px; border-radius: 50%; background: #f97316;"></span><span id="legend-coding">Coding</span></div>
+              </div>
+            </div>
+
+            <!-- Technical Skill Radar -->
+            <div class="dash-card-box">
+              <div style="margin-bottom: 16px;">
+                <h3 style="font-size: 15px; font-weight: 700; color: #f8fafc;">Technical Skill Analysis</h3>
+                <p style="font-size: 12px; color: #475569;">8-Axis competency benchmark.</p>
+              </div>
+
+              <div id="radar-empty-state" style="height: 220px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;">
+                <div style="width: 48px; height: 48px; border-radius: 14px; background: rgba(99,102,241,0.06); border: 1px solid rgba(99,102,241,0.12); display: flex; align-items: center; justify-content: center; color: #1e293b;">
+                  <i data-lucide="activity" style="width: 22px; height: 22px;"></i>
+                </div>
+                <div style="color: #1e293b; font-size: 13px; font-weight: 600;">Skill radar not yet populated</div>
+                <div style="color: #0f172a; font-size: 11.5px; text-align: center; max-width: 200px;">Analyze your resume & coding profiles to unlock</div>
+              </div>
+
+              <div id="radar-chart-area" style="display: none; height: 180px; display: none; align-items: center; justify-content: center; position: relative;">
+                <svg id="skill-radar-svg" viewBox="0 0 100 100" style="width: 100%; height: 100%; max-height: 180px;"></svg>
+              </div>
+
+              <div id="radar-labels" style="display: none; grid-template-columns: repeat(4, 1fr); gap: 4px; font-size: 10px; color: #475569; text-align: center; margin-top: 10px;"></div>
+            </div>
+
+          </div>
+
+          <!-- Bottom Row: Career Readiness & Recent Activity -->
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+
+            <!-- Career Readiness Panel -->
+            <div class="dash-card-box">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px;">
+                <div>
+                  <h3 style="font-size: 15px; font-weight: 700; color: #f8fafc;">Career Readiness Breakdown</h3>
+                  <p style="font-size: 12px; color: #475569;">Overall: <strong id="readiness-overall-pct" style="color: #334155;">Not yet scored</strong></p>
+                </div>
+                <button class="btn btn-secondary btn-sm clickable-module-link" data-route="ai-reports">View Report</button>
+              </div>
+
+              <div style="display: flex; flex-direction: column; gap: 14px;" id="readiness-bars">
+                <!-- Bars with empty state initially -->
+                <div>
+                  <div style="display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 5px;">
+                    <span style="color: #334155;">Resume ATS Optimization</span>
+                    <strong id="bar-pct-ats" style="color: #1e293b;">—</strong>
+                  </div>
+                  <div class="progress-bar-track">
+                    <div id="bar-fill-ats" class="progress-bar-fill" style="width: 0%; background: #3b82f6;"></div>
+                  </div>
+                </div>
+                <div>
+                  <div style="display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 5px;">
+                    <span style="color: #334155;">GitHub Activity & Code Quality</span>
+                    <strong id="bar-pct-github" style="color: #1e293b;">—</strong>
+                  </div>
+                  <div class="progress-bar-track">
+                    <div id="bar-fill-github" class="progress-bar-fill" style="width: 0%; background: #a855f7;"></div>
+                  </div>
+                </div>
+                <div>
+                  <div style="display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 5px;">
+                    <span style="color: #334155;">Coding Profiles (LeetCode / CP)</span>
+                    <strong id="bar-pct-coding" style="color: #1e293b;">—</strong>
+                  </div>
+                  <div class="progress-bar-track">
+                    <div id="bar-fill-coding" class="progress-bar-fill" style="width: 0%; background: #f97316;"></div>
+                  </div>
+                </div>
+                <div>
+                  <div style="display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 5px;">
+                    <span style="color: #334155;">Portfolio UX & Lighthouse SEO</span>
+                    <strong id="bar-pct-portfolio" style="color: #1e293b;">—</strong>
+                  </div>
+                  <div class="progress-bar-track">
+                    <div id="bar-fill-portfolio" class="progress-bar-fill" style="width: 0%; background: #22d3ee;"></div>
+                  </div>
+                </div>
+                <div>
+                  <div style="display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 5px;">
+                    <span style="color: #334155;">Technical & System Design</span>
+                    <strong id="bar-pct-interview" style="color: #1e293b;">—</strong>
+                  </div>
+                  <div class="progress-bar-track">
+                    <div id="bar-fill-interview" class="progress-bar-fill" style="width: 0%; background: #22c55e;"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Recent Activity Panel -->
+            <div class="dash-card-box">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px;">
+                <h3 style="font-size: 15px; font-weight: 700; color: #f8fafc;">Recent Activity</h3>
+                <span style="font-size: 12px; color: var(--dash-cyan); cursor: pointer;" class="clickable-module-link" data-route="ai-reports">All Logs</span>
+              </div>
+
+              <div id="activity-feed" style="display: flex; flex-direction: column; gap: 10px;">
+                <!-- Empty state -->
+                <div class="empty-state-box" id="activity-empty-state">
+                  <div class="empty-state-icon">
+                    <i data-lucide="clock" style="width: 22px; height: 22px;"></i>
+                  </div>
+                  <div class="empty-state-title">No activity yet</div>
+                  <div class="empty-state-sub">Your analysis history will appear here after you run your first analysis.</div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </section>
+
+        <!-- ===================================================================
+             VIEW 2: RESUME ANALYSIS
+             =================================================================== -->
+        <section class="app-view-page" id="view-resume-analysis">
+          <div class="dash-card-box" style="margin-bottom: 20px;">
+            <h2 style="font-size: 19px; font-weight: 700; margin-bottom: 6px;">Resume Analysis & ATS Optimizer</h2>
+            <p class="body-text" style="margin-bottom: 20px; font-size: 13.5px;">Upload your resume to benchmark ATS compatibility, keyword density, and quantified impact metrics.</p>
+
+            <div class="file-dropzone" style="margin-bottom: 16px;" id="resume-dropzone">
+              <div class="dropzone-icon"><i data-lucide="file-up" style="width: 22px; height: 22px;"></i></div>
+              <div id="resume-file-label" style="font-size: 13.5px; color: #64748b;">Drag & drop your <strong style="color: #cbd5e1;">Resume PDF, DOCX, TXT or MD</strong>, or <span style="color: var(--dash-cyan); font-weight: 600; cursor: pointer;">browse files</span></div>
+              <input type="file" id="resume-file-input" accept=".pdf,.docx,.txt,.md,.json" style="display: none;">
+            </div>
+
+            <div style="margin-bottom: 16px;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                <label class="form-label" style="margin-bottom: 0;">Or Paste Resume Text (Recommended for immediate ATS parsing)</label>
+                <button type="button" id="btn-toggle-resume-paste" style="background: none; border: none; font-size: 12px; color: var(--dash-cyan); cursor: pointer; text-decoration: underline;">Toggle Text Area</button>
+              </div>
+              <textarea id="resume-text-input" class="form-input" placeholder="Paste your resume text here (summary, work experience, skills, education)..." style="width: 100%; min-height: 110px; font-family: var(--font-mono, monospace); font-size: 12px; line-height: 1.5; resize: vertical; display: none;"></textarea>
+            </div>
+
+            <div style="margin-bottom: 16px;">
+              <label class="form-label">Target Role (e.g. Senior Full Stack, Frontend, Backend, DevOps, AI/ML)</label>
+              <input type="text" class="form-input" id="resume-target-role" placeholder="e.g. Senior Full Stack Engineer" style="max-width: 400px;">
+            </div>
+
+            <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+              <button class="btn btn-primary btn-sm" id="btn-run-resume-analysis">
+                <i data-lucide="sparkles" style="width: 14px;"></i>
+                <span>Analyze Resume</span>
+              </button>
+              <button class="btn btn-secondary btn-sm" id="btn-download-resume-report" style="display: none;">
+                <i data-lucide="download" style="width: 14px;"></i>
+                <span>Download Report</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Analysis Progress -->
+          <div id="resume-analysis-progress" style="display: none;" class="dash-card-box" style="text-align: center; margin-bottom: 20px;">
+            <div class="analysis-spinner">
+              <div class="spinner-ring"></div>
+              <span style="font-size: 14px; color: var(--dash-cyan);">Analyzing resume structure and ATS signals...</span>
+            </div>
+            <div style="width: 240px; height: 3px; background: rgba(255,255,255,0.06); border-radius: 2px; margin: 16px auto 0; overflow: hidden;">
+              <div style="height: 100%; background: linear-gradient(90deg, #6366f1, #22d3ee); animation: pulse 1.2s ease infinite; border-radius: 2px;"></div>
+            </div>
+          </div>
+
+          <!-- Analysis Results (hidden until analysis runs) -->
+          <div id="resume-analysis-results" style="display: none;">
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 20px;">
+              <div class="dash-card-box" style="text-align: center;">
+                <div style="font-size: 11px; color: #475569; text-transform: uppercase; letter-spacing: 0.06em;">ATS Score</div>
+                <div style="font-size: 30px; font-weight: 800; color: #3b82f6;" id="res-ats-score">—</div>
+                <div style="font-size: 11px; color: #60a5fa;" id="res-ats-label">—</div>
+              </div>
+              <div class="dash-card-box" style="text-align: center;">
+                <div style="font-size: 11px; color: #475569; text-transform: uppercase; letter-spacing: 0.06em;">Keyword Match</div>
+                <div style="font-size: 30px; font-weight: 800; color: #22c55e;" id="res-keyword-match">—</div>
+                <div style="font-size: 11px; color: #4ade80;" id="res-keyword-label">—</div>
+              </div>
+              <div class="dash-card-box" style="text-align: center;">
+                <div style="font-size: 11px; color: #475569; text-transform: uppercase; letter-spacing: 0.06em;">Formatting Score</div>
+                <div style="font-size: 30px; font-weight: 800; color: #22d3ee;" id="res-format-score">—</div>
+                <div style="font-size: 11px; color: #38bdf8;" id="res-format-label">—</div>
+              </div>
+              <div class="dash-card-box" style="text-align: center;">
+                <div style="font-size: 11px; color: #475569; text-transform: uppercase; letter-spacing: 0.06em;">Experience Fit</div>
+                <div style="font-size: 30px; font-weight: 800; color: #f97316;" id="res-exp-score">—</div>
+                <div style="font-size: 11px; color: #fb923c;" id="res-exp-label">—</div>
+              </div>
+            </div>
+
+            <div class="dash-card-box">
+              <h3 style="font-size: 15px; font-weight: 700; margin-bottom: 14px;">Keywords & Recommended Enhancements</h3>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <div>
+                  <div style="font-weight: 600; color: #22c55e; margin-bottom: 8px; font-size: 13px;" id="matched-kw-title">Matched Technical Keywords</div>
+                  <div id="matched-keywords-container" style="display: flex; flex-wrap: wrap; gap: 6px;"></div>
+                </div>
+                <div>
+                  <div style="font-weight: 600; color: #f59e0b; margin-bottom: 8px; font-size: 13px;" id="missing-kw-title">Missing High-Value Keywords</div>
+                  <div id="missing-keywords-container" style="display: flex; flex-wrap: wrap; gap: 6px;"></div>
+                </div>
+              </div>
+              <div style="margin-top: 20px; border-top: 1px solid rgba(255,255,255,0.06); padding-top: 16px;">
+                <div style="font-weight: 600; color: #f8fafc; margin-bottom: 10px; font-size: 13px;">AI Recommendations</div>
+                <ul id="recommendations-list" style="list-style: none; display: flex; flex-direction: column; gap: 8px;"></ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             VIEW 3: GITHUB INSIGHTS
+             =================================================================== -->
+        <section class="app-view-page" id="view-github-insights">
+          <div class="dash-card-box" style="margin-bottom: 20px;">
+            <h2 style="font-size: 19px; font-weight: 700; margin-bottom: 6px;">GitHub Engineering Signal Analyzer</h2>
+            <p class="body-text" style="margin-bottom: 18px; font-size: 13.5px;">Inspect repository architecture quality, commit cadence, pull request activity, and language depth.</p>
+
+            <div style="display: flex; gap: 12px; max-width: 520px; margin-bottom: 0;">
+              <input type="text" id="github-username-input" class="form-input" placeholder="GitHub username (e.g. torvalds)" />
+              <button class="btn btn-primary btn-sm" id="btn-run-github-scan" style="white-space: nowrap;">Analyze Profile</button>
+            </div>
+          </div>
+
+          <!-- Progress -->
+          <div id="github-scan-progress" style="display: none;" class="dash-card-box" style="margin-bottom: 20px;">
+            <div class="analysis-spinner">
+              <div class="spinner-ring"></div>
+              <span style="font-size: 14px; color: var(--dash-cyan);">Scanning GitHub profile...</span>
+            </div>
+          </div>
+
+          <!-- Results -->
+          <div id="github-scan-results" style="display: none;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 20px;">
+              <div class="dash-card-box">
+                <div style="font-size: 11px; color: #475569; text-transform: uppercase; letter-spacing: 0.06em;">Public Repositories</div>
+                <div style="font-size: 26px; font-weight: 800; color: #3b82f6;" id="gh-total-repos">—</div>
+                <div style="font-size: 12px; color: #60a5fa;" id="gh-followers">—</div>
+              </div>
+              <div class="dash-card-box">
+                <div style="font-size: 11px; color: #475569; text-transform: uppercase; letter-spacing: 0.06em;">Engineering Signal</div>
+                <div style="font-size: 26px; font-weight: 800; color: #22d3ee;" id="gh-signal">—</div>
+                <div style="font-size: 12px; color: #38bdf8;" id="gh-commits">—</div>
+              </div>
+              <div class="dash-card-box">
+                <div style="font-size: 11px; color: #475569; text-transform: uppercase; letter-spacing: 0.06em;">Code Quality Index</div>
+                <div style="font-size: 26px; font-weight: 800; color: #22c55e;" id="gh-quality">—</div>
+                <div style="font-size: 12px; color: #4ade80;" id="gh-quality-label">—</div>
+              </div>
+              <div class="dash-card-box">
+                <div style="font-size: 11px; color: #475569; text-transform: uppercase; letter-spacing: 0.06em;">Total Stars & Forks</div>
+                <div style="font-size: 26px; font-weight: 800; color: #a855f7;" id="gh-stars-forks">—</div>
+                <div style="font-size: 12px; color: #c084fc;" id="gh-pr-label">—</div>
+              </div>
+            </div>
+
+            <!-- Global Language Distribution -->
+            <div class="dash-card-box" style="margin-bottom: 20px;">
+              <h3 style="font-size: 15px; font-weight: 700; margin-bottom: 12px;">Language & Stack Distribution</h3>
+              <div id="lang-bar" style="display: flex; gap: 2px; height: 12px; border-radius: 6px; overflow: hidden; margin-bottom: 12px;"></div>
+              <div id="lang-labels" style="display: flex; flex-wrap: wrap; gap: 16px; font-size: 12.5px; color: #cbd5e1;"></div>
+            </div>
+
+            <!-- Repositories & Contribution Language per Repo -->
+            <div class="dash-card-box">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 10px;">
+                <div>
+                  <h3 style="font-size: 15px; font-weight: 700; color: #f8fafc;" id="gh-repos-heading">Repositories & Contribution Languages</h3>
+                  <p style="font-size: 12px; color: #475569;">Detailed breakdown of all public repositories and their primary language.</p>
+                </div>
+                <span class="activity-badge" id="gh-repos-count-badge" style="background: rgba(34, 211, 238, 0.1); color: #22d3ee; border: 1px solid rgba(34, 211, 238, 0.2);">0 Repositories Found</span>
+              </div>
+
+              <!-- Repositories Grid Container -->
+              <div id="github-repos-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px;"></div>
+            </div>
+          </div>
+
+          <!-- Empty state -->
+          <div id="github-empty-state" class="dash-card-box">
+            <div class="empty-state-box">
+              <div class="empty-state-icon">
+                <svg style="width:24px;height:24px;" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.335-1.755-1.335-1.755-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/></svg>
+              </div>
+              <div class="empty-state-title">No GitHub data yet</div>
+              <div class="empty-state-sub">Enter a GitHub username above and click "Analyze Profile" to scan your engineering signal.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             VIEW 4: CODING PROFILES (INTERACTIVE MULTI-PLATFORM SYNC)
+             =================================================================== -->
+        <section class="app-view-page" id="view-coding-profiles">
+          
+          <!-- Top Card: Profile Input Form -->
+          <div class="dash-card-box" style="margin-bottom: 20px;">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 18px; flex-wrap: wrap; gap: 12px;">
+              <div>
+                <h2 style="font-size: 19px; font-weight: 700; margin-bottom: 4px;">Coding Profiles & Problem Solving Intelligence</h2>
+                <p class="body-text" style="font-size: 13.5px;">Enter your username or profile link for any platform to inspect problems solved, difficulty progress, and contest ratings.</p>
+              </div>
+              <button class="btn btn-primary btn-sm" id="btn-sync-coding" style="display: flex; align-items: center; gap: 8px;">
+                <i data-lucide="refresh-cw" style="width: 14px;"></i>
+                <span>Fetch & Analyze Coding Stats</span>
+              </button>
+            </div>
+
+            <!-- Profile Links Grid -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 16px;">
+              
+              <!-- LeetCode Input -->
+              <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label" style="display: flex; align-items: center; gap: 6px;">
+                  <span style="display: inline-block; width: 14px; height: 14px; border-radius: 3px; background: #f59e0b;"></span>
+                  <strong>LeetCode</strong>
+                </label>
+                <input type="text" id="input-leetcode-handle" class="form-input" placeholder="e.g. leetcode.com/u/username or username" />
+              </div>
+
+              <!-- Codeforces Input -->
+              <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label" style="display: flex; align-items: center; gap: 6px;">
+                  <span style="display: inline-block; width: 14px; height: 14px; border-radius: 3px; background: #3b82f6;"></span>
+                  <strong>Codeforces</strong>
+                </label>
+                <input type="text" id="input-codeforces-handle" class="form-input" placeholder="e.g. codeforces.com/profile/tourist or tourist" />
+              </div>
+
+              <!-- HackerRank Input -->
+              <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label" style="display: flex; align-items: center; gap: 6px;">
+                  <span style="display: inline-block; width: 14px; height: 14px; border-radius: 3px; background: #10b981;"></span>
+                  <strong>HackerRank</strong>
+                </label>
+                <input type="text" id="input-hackerrank-handle" class="form-input" placeholder="e.g. hackerrank.com/username or username" />
+              </div>
+
+              <!-- GeeksforGeeks / CodeChef Input -->
+              <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label" style="display: flex; align-items: center; gap: 6px;">
+                  <span style="display: inline-block; width: 14px; height: 14px; border-radius: 3px; background: #22d3ee;"></span>
+                  <strong>GeeksforGeeks / CodeChef</strong>
+                </label>
+                <input type="text" id="input-gfg-handle" class="form-input" placeholder="e.g. geeksforgeeks.org/user/alex_chen" />
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Sync Progress -->
+          <div id="coding-sync-progress" style="display: none;" class="dash-card-box" style="margin-bottom: 20px;">
+            <div class="analysis-spinner">
+              <div class="spinner-ring"></div>
+              <span style="font-size: 14px; color: var(--dash-cyan);">Fetching problem stats and contest ratings from connected platforms...</span>
+            </div>
+            <div style="width: 240px; height: 3px; background: rgba(255,255,255,0.06); border-radius: 2px; margin: 16px auto 0; overflow: hidden;">
+              <div style="height: 100%; background: linear-gradient(90deg, #f59e0b, #3b82f6, #10b981); animation: pulse 1.2s ease infinite; border-radius: 2px;"></div>
+            </div>
+          </div>
+
+          <!-- Coding Results (Populates dynamically after sync) -->
+          <div id="coding-results" style="display: none;">
+            
+            <!-- 4 Top KPI Cards -->
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 20px;">
+              <div class="dash-card-box">
+                <div style="font-size: 11px; color: #f59e0b; font-weight: 700; letter-spacing: 0.06em;">TOTAL PROBLEMS SOLVED</div>
+                <div style="font-size: 32px; font-weight: 800; color: #ffffff; margin: 6px 0;" id="cd-total-solved">—</div>
+                <div style="font-size: 12px; color: #94a3b8;" id="cd-total-sub">Across connected platforms</div>
+              </div>
+              <div class="dash-card-box">
+                <div style="font-size: 11px; color: #3b82f6; font-weight: 700; letter-spacing: 0.06em;">CONTEST RATING PEAK</div>
+                <div style="font-size: 32px; font-weight: 800; color: #60a5fa; margin: 6px 0;" id="cd-peak-rating">—</div>
+                <div style="font-size: 12px; color: #93c5fd;" id="cd-rating-tier">—</div>
+              </div>
+              <div class="dash-card-box">
+                <div style="font-size: 11px; color: #10b981; font-weight: 700; letter-spacing: 0.06em;">PROBLEM SOLVING SCORE</div>
+                <div style="font-size: 32px; font-weight: 800; color: #34d399; margin: 6px 0;" id="cd-score-pct">—</div>
+                <div style="font-size: 12px; color: #6ee7b7;">Top Competitive Percentile</div>
+              </div>
+              <div class="dash-card-box">
+                <div style="font-size: 11px; color: #f97316; font-weight: 700; letter-spacing: 0.06em;">ACTIVE CODING STREAK</div>
+                <div style="font-size: 32px; font-weight: 800; color: #fb923c; margin: 6px 0;" id="cd-streak">—</div>
+                <div style="font-size: 12px; color: #fed7aa;">Daily Consistency Signal</div>
+              </div>
+            </div>
+
+            <!-- Deep Dive Grid: LeetCode Progress + Other Platforms -->
+            <div style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; margin-bottom: 20px;">
+              
+              <!-- LeetCode Problem Breakdown Box -->
+              <div class="dash-card-box">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                  <div style="display: flex; align-items: center; gap: 10px;">
+                    <div style="width: 32px; height: 32px; border-radius: 8px; background: rgba(245, 158, 11, 0.12); display: flex; align-items: center; justify-content: center; color: #f59e0b; font-weight: 800; font-size: 14px;">LC</div>
+                    <div>
+                      <h3 style="font-size: 15.5px; font-weight: 700; color: #f8fafc;">LeetCode Problem Solving Progress</h3>
+                      <span style="font-size: 12px; color: #94a3b8;" id="lc-profile-label">Handle: @alexchen</span>
+                    </div>
+                  </div>
+                  <span class="activity-badge" id="lc-tier-badge" style="background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3);">Guardian</span>
+                </div>
+
+                <!-- Difficulty Progress Bars -->
+                <div style="display: flex; flex-direction: column; gap: 14px; margin-bottom: 18px;">
+                  <!-- Easy -->
+                  <div>
+                    <div style="display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 5px;">
+                      <span style="color: #4ade80; font-weight: 600;">Easy Problems</span>
+                      <span style="color: #cbd5e1;" id="lc-easy-count">210 / 800 (26%)</span>
+                    </div>
+                    <div class="progress-bar-track">
+                      <div id="lc-easy-fill" class="progress-bar-fill" style="width: 26%; background: #22c55e;"></div>
+                    </div>
+                  </div>
+
+                  <!-- Medium -->
+                  <div>
+                    <div style="display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 5px;">
+                      <span style="color: #fbbf24; font-weight: 600;">Medium Problems</span>
+                      <span style="color: #cbd5e1;" id="lc-medium-count">280 / 1,700 (16%)</span>
+                    </div>
+                    <div class="progress-bar-track">
+                      <div id="lc-medium-fill" class="progress-bar-fill" style="width: 16%; background: #f59e0b;"></div>
+                    </div>
+                  </div>
+
+                  <!-- Hard -->
+                  <div>
+                    <div style="display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 5px;">
+                      <span style="color: #f87171; font-weight: 600;">Hard Problems</span>
+                      <span style="color: #cbd5e1;" id="lc-hard-count">54 / 750 (7%)</span>
+                    </div>
+                    <div class="progress-bar-track">
+                      <div id="lc-hard-fill" class="progress-bar-fill" style="width: 7%; background: #ef4444;"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- LC Footer stats -->
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.06); text-align: center;">
+                  <div style="background: rgba(255,255,255,0.02); padding: 8px; border-radius: 8px;">
+                    <div style="font-size: 11px; color: #64748b;">Contest Rating</div>
+                    <div style="font-size: 16px; font-weight: 700; color: #fbbf24;" id="lc-contest-rating">2,180</div>
+                  </div>
+                  <div style="background: rgba(255,255,255,0.02); padding: 8px; border-radius: 8px;">
+                    <div style="font-size: 11px; color: #64748b;">Acceptance Rate</div>
+                    <div style="font-size: 16px; font-weight: 700; color: #38bdf8;" id="lc-acceptance">68.4%</div>
+                  </div>
+                  <div style="background: rgba(255,255,255,0.02); padding: 8px; border-radius: 8px;">
+                    <div style="font-size: 11px; color: #64748b;">Global Rank</div>
+                    <div style="font-size: 16px; font-weight: 700; color: #c084fc;" id="lc-global-rank">#14,280</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Other Platforms & Mastery Box -->
+              <div class="dash-card-box" style="display: flex; flex-direction: column; gap: 14px;">
+                <h3 style="font-size: 15.5px; font-weight: 700; color: #f8fafc;">Competitive Benchmarks</h3>
+                
+                <!-- Codeforces Card -->
+                <div style="padding: 12px; background: rgba(59, 130, 246, 0.06); border: 1px solid rgba(59, 130, 246, 0.15); border-radius: 10px;">
+                  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                    <strong style="color: #60a5fa; font-size: 13.5px;">Codeforces</strong>
+                    <span class="activity-badge" id="cf-tier-pill" style="background: rgba(59, 130, 246, 0.15); color: #93c5fd;">Candidate Master</span>
+                  </div>
+                  <div style="display: flex; justify-content: space-between; font-size: 12.5px; color: #cbd5e1;">
+                    <span>Rating: <strong style="color: #ffffff;" id="cf-rating-val">1,920</strong> (Max: <span id="cf-max-val">1,980</span>)</span>
+                    <span id="cf-solved-val">240 problems</span>
+                  </div>
+                </div>
+
+                <!-- HackerRank Card -->
+                <div style="padding: 12px; background: rgba(16, 185, 129, 0.06); border: 1px solid rgba(16, 185, 129, 0.15); border-radius: 10px;">
+                  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                    <strong style="color: #34d399; font-size: 13.5px;">HackerRank</strong>
+                    <span class="activity-badge" id="hr-stars-pill" style="background: rgba(16, 185, 129, 0.15); color: #6ee7b7;">6 Stars (Gold)</span>
+                  </div>
+                  <div style="display: flex; justify-content: space-between; font-size: 12.5px; color: #cbd5e1;">
+                    <span>Badges: Problem Solving, Python, Algorithms</span>
+                    <span id="hr-solved-val">160 solved</span>
+                  </div>
+                </div>
+
+                <!-- Topic Mastery -->
+                <div style="padding: 10px 12px; background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 10px;">
+                  <div style="font-size: 12px; font-weight: 700; color: #94a3b8; margin-bottom: 6px;">CORE TOPIC MASTERY</div>
+                  <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+                    <span class="activity-badge" style="background: rgba(99,102,241,0.12); color: #a5b4fc;">DP: 86%</span>
+                    <span class="activity-badge" style="background: rgba(34,211,238,0.12); color: #67e8f9;">Graphs: 84%</span>
+                    <span class="activity-badge" style="background: rgba(34,197,94,0.12); color: #86efac;">Binary Search: 90%</span>
+                    <span class="activity-badge" style="background: rgba(245,158,11,0.12); color: #fde047;">DSA: 92%</span>
+                  </div>
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+          <!-- Empty state -->
+          <div id="coding-empty-state" class="dash-card-box">
+            <div class="empty-state-box">
+              <div class="empty-state-icon">
+                <i data-lucide="terminal" style="width: 24px; height: 24px;"></i>
+              </div>
+              <div class="empty-state-title">No coding profile data yet</div>
+              <div class="empty-state-sub">Enter your LeetCode, Codeforces, HackerRank, or GFG username/URL above and click "Fetch & Analyze Coding Stats".</div>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- ===================================================================
+             VIEW 5: PORTFOLIO REVIEW
+             =================================================================== -->
+        <section class="app-view-page" id="view-portfolio-review">
+          <div class="dash-card-box" style="margin-bottom: 20px;">
+            <h2 style="font-size: 19px; font-weight: 700; margin-bottom: 6px;">Portfolio Review & Lighthouse Audit</h2>
+            <p class="body-text" style="margin-bottom: 18px; font-size: 13.5px;">Audit your portfolio website for UI/UX quality, performance, accessibility, and technical SEO signals.</p>
+
+            <div style="display: flex; gap: 12px; max-width: 520px; margin-bottom: 0;">
+              <input type="url" id="portfolio-url-input" class="form-input" placeholder="https://yourportfolio.dev" />
+              <button class="btn btn-primary btn-sm" id="btn-run-portfolio-review" style="white-space: nowrap;">Analyze Portfolio</button>
+            </div>
+          </div>
+
+          <!-- Progress -->
+          <div id="portfolio-review-progress" style="display: none;" class="dash-card-box" style="margin-bottom: 20px;">
+            <div class="analysis-spinner">
+              <div class="spinner-ring"></div>
+              <span style="font-size: 14px; color: var(--dash-cyan);">Running Lighthouse & SEO audit...</span>
+            </div>
+          </div>
+
+          <!-- Results -->
+          <div id="portfolio-review-results" style="display: none;">
+            <!-- Live Audit Header Bar -->
+            <div class="dash-card-box" style="margin-bottom: 20px; padding: 18px 22px;">
+              <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;">
+                <div>
+                  <div style="font-size: 11.5px; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 3px;">Audited Portfolio URL</div>
+                  <a id="pf-live-url" href="#" target="_blank" rel="noopener noreferrer" style="font-size: 15px; font-weight: 700; color: var(--dash-cyan); text-decoration: none; display: flex; align-items: center; gap: 6px;">
+                    <span id="pf-live-url-text">https://...</span>
+                    <i data-lucide="external-link" style="width: 14px; height: 14px;"></i>
+                  </a>
+                </div>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap;" id="pf-meta-badges">
+                  <!-- Dynamic badges: 200 OK, Latency, Size, HTTPS -->
+                </div>
+              </div>
+            </div>
+
+            <!-- 4 Pillar Scores -->
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 20px;">
+              <div class="dash-card-box" style="text-align: center;">
+                <div style="font-size: 11px; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.06em;">UI / UX Quality</div>
+                <div style="font-size: 32px; font-weight: 800; color: #22c55e; margin: 4px 0;" id="pf-ux">—</div>
+                <div style="font-size: 11.5px; color: #64748b;" id="pf-ux-label">Developer Signals</div>
+              </div>
+              <div class="dash-card-box" style="text-align: center;">
+                <div style="font-size: 11px; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.06em;">Performance</div>
+                <div style="font-size: 32px; font-weight: 800; color: #22d3ee; margin: 4px 0;" id="pf-perf">—</div>
+                <div style="font-size: 11.5px; color: #64748b;" id="pf-perf-label">Speed & Latency</div>
+              </div>
+              <div class="dash-card-box" style="text-align: center;">
+                <div style="font-size: 11px; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.06em;">Accessibility</div>
+                <div style="font-size: 32px; font-weight: 800; color: #a855f7; margin: 4px 0;" id="pf-a11y">—</div>
+                <div style="font-size: 11.5px; color: #64748b;" id="pf-a11y-label">WCAG Structure</div>
+              </div>
+              <div class="dash-card-box" style="text-align: center;">
+                <div style="font-size: 11px; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.06em;">Technical SEO</div>
+                <div style="font-size: 32px; font-weight: 800; color: #3b82f6; margin: 4px 0;" id="pf-seo">—</div>
+                <div style="font-size: 11.5px; color: #64748b;" id="pf-seo-label">Search & Social Meta</div>
+              </div>
+            </div>
+
+            <!-- Tech Stack Detected -->
+            <div class="dash-card-box" style="margin-bottom: 20px;">
+              <h3 style="font-size: 14.5px; font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+                <i data-lucide="layers" style="width: 16px; color: var(--dash-cyan);"></i>
+                <span>Detected Technology Stack & Infrastructure</span>
+              </h3>
+              <div id="pf-tech-stack" style="display: flex; flex-wrap: wrap; gap: 8px;"></div>
+            </div>
+
+            <!-- Deep Audit Checklist -->
+            <div class="dash-card-box" style="margin-bottom: 20px;">
+              <h3 style="font-size: 14.5px; font-weight: 700; margin-bottom: 14px; display: flex; align-items: center; gap: 8px;">
+                <i data-lucide="check-square" style="width: 16px; color: #22c55e;"></i>
+                <span>Lighthouse & Signal Diagnostics Checklist</span>
+              </h3>
+              <div id="pf-checklist-container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px;"></div>
+            </div>
+
+            <!-- AI Recommendations -->
+            <div class="dash-card-box">
+              <h3 style="font-size: 14.5px; font-weight: 700; margin-bottom: 14px; display: flex; align-items: center; gap: 8px;">
+                <i data-lucide="sparkles" style="width: 16px; color: var(--dash-cyan);"></i>
+                <span>Actionable Optimization Recommendations</span>
+              </h3>
+              <ul id="portfolio-recommendations" style="list-style: none; display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0;"></ul>
+            </div>
+          </div>
+
+          <!-- Empty state -->
+          <div id="portfolio-empty-state" class="dash-card-box">
+            <div class="empty-state-box">
+              <div class="empty-state-icon">
+                <i data-lucide="globe" style="width: 24px; height: 24px;"></i>
+              </div>
+              <div class="empty-state-title">No portfolio audit yet</div>
+              <div class="empty-state-sub">Enter your portfolio URL above and click "Analyze Portfolio" to run a Lighthouse audit.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             VIEW 6: AI TOOLS
+             =================================================================== -->
+        <section class="app-view-page" id="view-ai-tools">
+          <div class="dash-card-box" style="margin-bottom: 20px;">
+            <h2 style="font-size: 19px; font-weight: 700; margin-bottom: 6px;">AI Career Tools Suite</h2>
+            <p class="body-text" style="font-size: 13.5px;">Generative AI tools trained on thousands of technical hiring loops and staff engineering portfolios.</p>
+          </div>
+
+          <!-- Tool Cards Grid -->
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-bottom: 24px;">
+            
+            <!-- Tool 1 -->
+            <div class="dash-card-box tool-select-card active" data-tool="bullet-rewriter" style="cursor: pointer; border-color: rgba(99,102,241,0.4);">
+              <div style="width: 38px; height: 38px; border-radius: 10px; background: rgba(99,102,241,0.12); color: #6366f1; display: flex; align-items: center; justify-content: center; margin-bottom: 12px;">
+                <i data-lucide="wand-2" style="width: 18px;"></i>
+              </div>
+              <h3 style="font-size: 14.5px; font-weight: 700; color: #f8fafc; margin-bottom: 4px;">Resume Bullet Rewrite</h3>
+              <p style="font-size: 12.5px; color: #475569;">Convert simple tasks into XYZ quantified impact achievements.</p>
+            </div>
+
+            <!-- Tool 2 -->
+            <div class="dash-card-box tool-select-card" data-tool="interview-gen" style="cursor: pointer;">
+              <div style="width: 38px; height: 38px; border-radius: 10px; background: rgba(34,211,238,0.12); color: #22d3ee; display: flex; align-items: center; justify-content: center; margin-bottom: 12px;">
+                <i data-lucide="help-circle" style="width: 18px;"></i>
+              </div>
+              <h3 style="font-size: 14.5px; font-weight: 700; color: #f8fafc; margin-bottom: 4px;">Interview Questions</h3>
+              <p style="font-size: 12.5px; color: #475569;">Generate company-specific system design & coding prompts.</p>
+            </div>
+
+            <!-- Tool 3 -->
+            <div class="dash-card-box tool-select-card" data-tool="project-recs" style="cursor: pointer;">
+              <div style="width: 38px; height: 38px; border-radius: 10px; background: rgba(168,85,247,0.12); color: #a855f7; display: flex; align-items: center; justify-content: center; margin-bottom: 12px;">
+                <i data-lucide="code" style="width: 18px;"></i>
+              </div>
+              <h3 style="font-size: 14.5px; font-weight: 700; color: #f8fafc; margin-bottom: 4px;">Project Recommendations</h3>
+              <p style="font-size: 12.5px; color: #475569;">High-impact open source project ideas to bridge skill gaps.</p>
+            </div>
+
+            <!-- Tool 4 -->
+            <div class="dash-card-box tool-select-card" data-tool="recruiter-sim" style="cursor: pointer;">
+              <div style="width: 38px; height: 38px; border-radius: 10px; background: rgba(34,197,94,0.12); color: #22c55e; display: flex; align-items: center; justify-content: center; margin-bottom: 12px;">
+                <i data-lucide="user-check" style="width: 18px;"></i>
+              </div>
+              <h3 style="font-size: 14.5px; font-weight: 700; color: #f8fafc; margin-bottom: 4px;">Recruiter Simulation</h3>
+              <p style="font-size: 12.5px; color: #475569;">6-second resume glance & candidate qualification screening.</p>
+            </div>
+
+          </div>
+
+          <!-- Interactive Workspace Sandbox -->
+          <div class="dash-card-box" id="ai-tool-workspace">
+
+            <!-- Sandbox 1: Bullet Rewriter -->
+            <div class="tool-workspace-pane active" id="pane-bullet-rewriter">
+              <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 8px; color: #f8fafc;">AI Resume Bullet Point Optimizer (XYZ Method)</h3>
+              <p style="font-size: 13px; color: #475569; margin-bottom: 16px;">Paste a basic bullet point from your resume. AI will rewrite it with quantified business metrics and strong action verbs.</p>
+              
+              <div class="form-group" style="margin-bottom: 14px;">
+                <label class="form-label">Original Bullet Point</label>
+                <input type="text" class="form-input" id="tool-input-bullet" placeholder="e.g. Worked on the payment service and made it faster." value="Worked on the payment service and made it faster." />
+              </div>
+
+              <button class="btn btn-primary btn-sm" id="btn-run-bullet-rewrite" style="margin-bottom: 18px;">
+                <i data-lucide="sparkles" style="width: 14px;"></i>
+                <span>Rewrite with AI</span>
+              </button>
+
+              <div id="bullet-rewrite-output" style="background: rgba(0,0,0,0.25); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 16px;">
+                <div style="font-size: 11.5px; color: #22d3ee; font-weight: 700; text-transform: uppercase; margin-bottom: 8px;">Recommended Google-Style XYZ Bullets</div>
+                <div style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: #e2e8f0;">
+                  <div style="padding: 8px 12px; background: rgba(99,102,241,0.08); border-left: 3px solid #6366f1; border-radius: 4px;">
+                    ✨ <strong>Option 1 (Throughput):</strong> "Architected high-throughput asynchronous payment processing pipeline, slashing p99 transaction latency by 42% (from 850ms to 490ms) across 2.5M daily active checkouts."
+                  </div>
+                  <div style="padding: 8px 12px; background: rgba(34,211,238,0.08); border-left: 3px solid #22d3ee; border-radius: 4px;">
+                    ✨ <strong>Option 2 (Reliability):</strong> "Refactored legacy payment settlement service using Redis distributed locks and idempotency keys, boosting payment success rate from 96.4% to 99.98%."
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Sandbox 2: Interview Generator -->
+            <div class="tool-workspace-pane" id="pane-interview-gen" style="display: none;">
+              <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 8px; color: #f8fafc;">Targeted Interview Questions Generator</h3>
+              <p style="font-size: 13px; color: #475569; margin-bottom: 16px;">Enter your target company and role to generate targeted technical interview questions.</p>
+              
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px;">
+                <div>
+                  <label class="form-label">Target Company</label>
+                  <input type="text" class="form-input" id="tool-input-company" placeholder="e.g. Stripe, Netflix, Uber" value="Stripe" />
+                </div>
+                <div>
+                  <label class="form-label">Target Level / Role</label>
+                  <input type="text" class="form-input" id="tool-input-role" placeholder="e.g. Senior Backend Engineer" value="Senior Backend Engineer" />
+                </div>
+              </div>
+
+              <button class="btn btn-primary btn-sm" id="btn-run-interview-gen" style="margin-bottom: 18px;">
+                <i data-lucide="sparkles" style="width: 14px;"></i>
+                <span>Generate Questions</span>
+              </button>
+
+              <div id="interview-gen-output" style="background: rgba(0,0,0,0.25); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 16px;">
+                <div style="font-size: 11.5px; color: #a855f7; font-weight: 700; text-transform: uppercase; margin-bottom: 10px;">Generated Questions for Stripe</div>
+                <ol style="display: flex; flex-direction: column; gap: 10px; font-size: 13px; color: #cbd5e1; padding-left: 18px;">
+                  <li><strong>System Design:</strong> "Design a multi-region ledger system that guarantees exactly-once transaction execution during network partitions."</li>
+                  <li><strong>Coding & Concurrency:</strong> "Implement a distributed rate limiter that smoothly handles bursty webhook traffic with zero data loss."</li>
+                  <li><strong>Deep Dive:</strong> "How would you handle idempotency key collisions when two client nodes submit the same transaction concurrently?"</li>
+                </ol>
+              </div>
+            </div>
+
+            <!-- Sandbox 3: Project Recommendations -->
+            <div class="tool-workspace-pane" id="pane-project-recs" style="display: none;">
+              <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 8px; color: #f8fafc;">Gap-Filling Portfolio Project Recommendations</h3>
+              <p style="font-size: 13px; color: #475569; margin-bottom: 16px;">AI selects portfolio project ideas that specifically highlight your missing signals (Distributed Systems, Cloud & Observability).</p>
+              
+              <button class="btn btn-primary btn-sm" id="btn-run-project-recs" style="margin-bottom: 18px;">
+                <i data-lucide="sparkles" style="width: 14px;"></i>
+                <span>Generate Recommended Projects</span>
+              </button>
+
+              <div id="project-recs-output" style="background: rgba(0,0,0,0.25); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 16px;">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+                  <div style="padding: 12px; background: rgba(168,85,247,0.08); border: 1px solid rgba(168,85,247,0.2); border-radius: 8px;">
+                    <div style="font-size: 14px; font-weight: 700; color: #f8fafc; margin-bottom: 4px;">🚀 Distributed Task Scheduler with Raft Consensus</div>
+                    <div style="font-size: 12px; color: #94a3b8; margin-bottom: 8px;">Demonstrates leader election, heartbeat replication, fault tolerance, and worker pool scaling.</div>
+                    <span class="activity-badge" style="background: rgba(168,85,247,0.15); color: #c084fc;">Stack: Go, gRPC, Docker, Prometheus</span>
+                  </div>
+                  <div style="padding: 12px; background: rgba(34,211,238,0.08); border: 1px solid rgba(34,211,238,0.2); border-radius: 8px;">
+                    <div style="font-size: 14px; font-weight: 700; color: #f8fafc; margin-bottom: 4px;">⚡ Real-Time Analytics Pipeline with Kafka & ClickHouse</div>
+                    <div style="font-size: 12px; color: #94a3b8; margin-bottom: 8px;">Processes 50,000 telemetry events/sec with sub-second OLAP aggregations and WebSocket dashboard.</div>
+                    <span class="activity-badge" style="background: rgba(34,211,238,0.15); color: #22d3ee;">Stack: Node.js, Kafka, ClickHouse, Redis</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Sandbox 4: Recruiter Simulation -->
+            <div class="tool-workspace-pane" id="pane-recruiter-sim" style="display: none;">
+              <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 8px; color: #f8fafc;">6-Second Recruiter Glance Simulator</h3>
+              <p style="font-size: 13px; color: #475569; margin-bottom: 16px;">Simulate how a senior technical recruiter skims your developer profile in the first 6 seconds.</p>
+
+              <button class="btn btn-primary btn-sm" id="btn-run-recruiter-sim" style="margin-bottom: 18px;">
+                <i data-lucide="play" style="width: 14px;"></i>
+                <span>Run 6-Second Glance Simulation</span>
+              </button>
+
+              <div id="recruiter-sim-output" style="background: rgba(0,0,0,0.25); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 16px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                  <span style="font-size: 13px; font-weight: 700; color: #22c55e;">Recruiter Verdict: Immediate Phone Screen</span>
+                  <span class="activity-badge" style="background: rgba(34,197,94,0.15); color: #22c55e;">Glance Score: 9.2 / 10</span>
+                </div>
+                <div style="font-size: 12.5px; color: #94a3b8; line-height: 1.5;">
+                  <strong>First 3 Seconds:</strong> Clear Senior titles, GitHub contributions show active commits, production metrics immediately visible.<br>
+                  <strong>Next 3 Seconds:</strong> Strong modern stack (TypeScript, Go, Distributed Systems), zero formatting clutter.
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             VIEW 7: CAREER ROADMAP
+             =================================================================== -->
+        <section class="app-view-page" id="view-career-roadmap">
+          <div class="dash-card-box" style="margin-bottom: 20px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+              <div>
+                <h2 style="font-size: 19px; font-weight: 700; margin-bottom: 4px;">Career Progression Roadmap</h2>
+                <p class="body-text" style="font-size: 13.5px;">Step-by-step technical milestone roadmap to transition from <strong>Senior</strong> to <strong>Staff Systems Architect</strong>.</p>
+              </div>
+              <button class="btn btn-primary btn-sm" onclick="showToast('Roadmap updated with latest industry benchmarks', 'success')">Generate Updated Roadmap</button>
+            </div>
+          </div>
+
+          <div class="roadmap-timeline-wrapper">
+            <div class="phase-accordion-card open">
+              <div class="phase-accordion-header" onclick="this.parentElement.classList.toggle('open')">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                  <span class="activity-badge" style="background: rgba(34,197,94,0.12); color: #22c55e; border: 1px solid rgba(34,197,94,0.2);">Phase 1 • Complete</span>
+                  <strong style="color: #f8fafc; font-size: 14px;">High-Throughput Distributed Pipelines & Caching</strong>
+                </div>
+                <i data-lucide="chevron-down" class="phase-toggle-icon" style="width: 16px; color: #475569; transition: transform 0.2s;"></i>
+              </div>
+              <div class="phase-accordion-body">
+                <p style="font-size: 13px; color: #64748b; margin-top: 12px;">Delivered sub-millisecond distributed caching layers using Redis Cluster and Kafka event streaming.</p>
+              </div>
+            </div>
+            <div class="phase-accordion-card open">
+              <div class="phase-accordion-header" onclick="this.parentElement.classList.toggle('open')">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                  <span class="activity-badge" style="background: rgba(34,211,238,0.12); color: #22d3ee; border: 1px solid rgba(34,211,238,0.2);">Phase 2 • In Progress (75%)</span>
+                  <strong style="color: #f8fafc; font-size: 14px;">Architecture RFCs & Engineering Mentorship Signals</strong>
+                </div>
+                <i data-lucide="chevron-down" class="phase-toggle-icon" style="width: 16px; color: #475569; transition: transform 0.2s;"></i>
+              </div>
+              <div class="phase-accordion-body">
+                <p style="font-size: 13px; color: #64748b; margin-top: 12px;">Authoring cross-team architectural RFCs for zero-trust microservice federation and mentoring 3 mid-level engineers.</p>
+              </div>
+            </div>
+            <div class="phase-accordion-card">
+              <div class="phase-accordion-header" onclick="this.parentElement.classList.toggle('open')">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                  <span class="activity-badge" style="background: rgba(168,85,247,0.12); color: #a855f7; border: 1px solid rgba(168,85,247,0.2);">Phase 3 • Upcoming</span>
+                  <strong style="color: #f8fafc; font-size: 14px;">Cross-Functional Technical Strategy & Domain Ownership</strong>
+                </div>
+                <i data-lucide="chevron-down" class="phase-toggle-icon" style="width: 16px; color: #475569; transition: transform 0.2s;"></i>
+              </div>
+              <div class="phase-accordion-body">
+                <p style="font-size: 13px; color: #64748b; margin-top: 12px;">Align technical roadmaps with executive product OKRs and establish observability SLAs.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             VIEW 8: MOCK INTERVIEW
+             =================================================================== -->
+        <section class="app-view-page" id="view-mock-interview">
+          <div class="dash-card-box" style="margin-bottom: 20px;">
+            <h2 style="font-size: 19px; font-weight: 700; margin-bottom: 6px;">AI Mock Technical Interview</h2>
+            <p class="body-text" style="font-size: 13.5px;">Practice realistic timed technical questions and system design prompts with automated evaluation.</p>
+          </div>
+
+          <div id="interview-setup-view" class="dash-card-box">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px;">
+              <div>
+                <label class="form-label">Interview Type</label>
+                <select class="form-select" id="interview-type-select">
+                  <option value="system-design" selected>System Design (Staff / Senior)</option>
+                  <option value="coding">Algorithms & Data Structures</option>
+                  <option value="behavioral">Behavioral & Leadership</option>
+                </select>
+              </div>
+              <div>
+                <label class="form-label">Difficulty</label>
+                <select class="form-select" id="interview-diff-select">
+                  <option value="advanced" selected>Advanced (FAANG / Tier 1)</option>
+                  <option value="intermediate">Intermediate</option>
+                  <option value="beginner">Beginner</option>
+                </select>
+              </div>
+            </div>
+            <button class="btn btn-primary" id="btn-start-interview">
+              <i data-lucide="play" style="width: 14px;"></i>
+              <span>Start Mock Interview</span>
+            </button>
+          </div>
+
+          <div id="interview-session-view" style="display: none;" class="interview-sandbox-frame">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+              <span class="activity-badge" style="background: rgba(99,102,241,0.15); color: #a5b4fc; border: 1px solid rgba(99,102,241,0.2);">Question 1 of 3</span>
+              <span class="interview-timer-badge" id="interview-timer-display">05:00</span>
+            </div>
+            <h3 style="font-size: 17px; font-weight: 700; color: #ffffff; margin-bottom: 12px; line-height: 1.4;">
+              "Design a globally distributed rate limiter capable of processing 500,000 requests per second with sub-5ms latency."
+            </h3>
+            <p class="body-text" style="font-size: 13px; margin-bottom: 16px;">
+              Address token bucket vs sliding window algorithms, Redis cluster replication, and handling split-brain race conditions.
+            </p>
+            <textarea id="interview-answer-input" class="form-textarea" style="min-height: 160px; margin-bottom: 20px; font-family: var(--font-mono); font-size: 13px;" placeholder="Write your system design architecture, algorithms, and trade-offs here..."></textarea>
+            <div style="display: flex; justify-content: space-between;">
+              <button class="btn btn-secondary btn-sm" id="btn-interview-end">End Interview</button>
+              <button class="btn btn-primary btn-sm" id="btn-interview-next">Submit & Next Question</button>
+            </div>
+          </div>
+
+          <div id="interview-summary-view" style="display: none;" class="dash-card-box">
+            <div style="text-align: center; margin-bottom: 24px;">
+              <div style="font-size: 40px; font-weight: 800; color: #22c55e;" id="interview-final-score">88%</div>
+              <h3 style="font-size: 17px; font-weight: 700; color: #ffffff; margin-top: 4px;">Interview Evaluation: Strong Hire</h3>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 24px;">
+              <div style="background: rgba(255,255,255,0.03); padding: 12px; border-radius: 10px; text-align: center; border: 1px solid rgba(255,255,255,0.06);">Technical: <strong style="color: #22d3ee;">92%</strong></div>
+              <div style="background: rgba(255,255,255,0.03); padding: 12px; border-radius: 10px; text-align: center; border: 1px solid rgba(255,255,255,0.06);">Communication: <strong style="color: #a855f7;">85%</strong></div>
+              <div style="background: rgba(255,255,255,0.03); padding: 12px; border-radius: 10px; text-align: center; border: 1px solid rgba(255,255,255,0.06);">Problem Solving: <strong style="color: #f97316;">90%</strong></div>
+              <div style="background: rgba(255,255,255,0.03); padding: 12px; border-radius: 10px; text-align: center; border: 1px solid rgba(255,255,255,0.06);">Confidence: <strong style="color: #22c55e;">86%</strong></div>
+            </div>
+            <button class="btn btn-primary" style="width: 100%;" onclick="document.getElementById('interview-setup-view').style.display='block'; document.getElementById('interview-summary-view').style.display='none';">Take Another Interview</button>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             VIEW 9: AI REPORTS
+             =================================================================== -->
+        <section class="app-view-page" id="view-ai-reports">
+          <div class="dash-card-box" style="margin-bottom: 20px;">
+            <h2 style="font-size: 19px; font-weight: 700; margin-bottom: 6px;">AI Reports Repository</h2>
+            <p class="body-text" style="font-size: 13.5px;">Access and download verified career dossiers generated by Codefolio AI.</p>
+          </div>
+
+          <div id="reports-list-container">
+            <!-- Reports will appear here after analysis is run -->
+            <div class="dash-card-box" id="reports-empty-state">
+              <div class="empty-state-box">
+                <div class="empty-state-icon">
+                  <i data-lucide="file-bar-chart" style="width: 24px; height: 24px;"></i>
+                </div>
+                <div class="empty-state-title">No reports generated yet</div>
+                <div class="empty-state-sub">Run resume, GitHub, or portfolio analyses to generate AI reports here.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             VIEW 10: SETTINGS
+             =================================================================== -->
+        <section class="app-view-page" id="view-settings">
+          <div class="dash-card-box" style="margin-bottom: 20px;">
+            <h2 style="font-size: 19px; font-weight: 700; margin-bottom: 6px;">Account Settings & Workspace Preferences</h2>
+            <p class="body-text" style="font-size: 13.5px;">Customize your developer profile, appearance theme, connected OAuth integrations, and subscription.</p>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+            <div class="dash-card-box">
+              <h3 style="font-size: 15px; font-weight: 700; margin-bottom: 18px;">Developer Profile</h3>
+
+              <!-- Profile Photo Upload Section -->
+              <div style="display: flex; align-items: center; gap: 18px; margin-bottom: 22px; padding-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.08);">
+                <div style="position: relative;">
+                  <div id="settings-avatar-preview" style="width: 72px; height: 72px; border-radius: 50%; background: linear-gradient(135deg, #6366f1 0%, #22d3ee 100%); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 22px; color: #ffffff; border: 2px solid rgba(34,211,238,0.4); box-shadow: 0 0 20px rgba(99,102,241,0.3); overflow: hidden; background-size: cover; background-position: center; flex-shrink: 0;">
+                    <span id="settings-avatar-initials">?</span>
+                  </div>
+                  <label for="settings-photo-input" style="position: absolute; bottom: -2px; right: -2px; width: 26px; height: 26px; border-radius: 50%; background: var(--dash-cyan); color: #0b0f19; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.5); transition: transform 0.2s ease;" title="Upload new photo">
+                    <i data-lucide="camera" style="width: 13px; height: 13px;"></i>
+                  </label>
+                </div>
+
+                <div style="flex: 1;">
+                  <div style="font-size: 14px; font-weight: 700; color: #f8fafc; margin-bottom: 4px;">Profile Photo</div>
+                  <div style="font-size: 12px; color: #94a3b8; margin-bottom: 10px;">Upload a professional headshot. (JPG, PNG, WebP or GIF max 5MB).</div>
+                  <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                    <button type="button" class="btn btn-secondary btn-sm" id="btn-trigger-photo-upload" style="padding: 5px 12px; font-size: 12px; display: inline-flex; align-items: center; gap: 6px;">
+                      <i data-lucide="upload" style="width: 12px; height: 12px;"></i>
+                      <span>Upload Photo</span>
+                    </button>
+                    <button type="button" class="btn btn-secondary btn-sm" id="btn-remove-photo" style="padding: 5px 12px; font-size: 12px; color: #fb7185; border-color: rgba(244,63,94,0.3); display: none; align-items: center; gap: 6px;">
+                      <i data-lucide="trash-2" style="width: 12px; height: 12px;"></i>
+                      <span>Remove</span>
+                    </button>
+                  </div>
+                  <input type="file" id="settings-photo-input" accept="image/png, image/jpeg, image/webp, image/gif" style="display: none;" />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Full Name</label>
+                <input type="text" class="form-input" id="settings-name-input" placeholder="Your full name" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Email Address</label>
+                <input type="email" class="form-input" id="settings-email-input" placeholder="your@email.com" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Target Role</label>
+                <input type="text" class="form-input" id="settings-role-input" placeholder="e.g. Senior Full Stack Engineer" />
+              </div>
+              <button class="btn btn-primary btn-sm" id="btn-save-settings">Save Changes</button>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 20px;">
+              <div class="dash-card-box">
+                <h3 style="font-size: 15px; font-weight: 700; margin-bottom: 12px;">Cosmos Theme Mode</h3>
+                <div style="display: flex; gap: 10px;">
+                  <button class="dash-theme-opt-btn theme-opt-btn theme-opt-cosmic active" data-theme-val="cosmic" title="Cosmic Indigo"></button>
+                  <button class="dash-theme-opt-btn theme-opt-btn theme-opt-cyber" data-theme-val="cyber" title="Cyber Cyan"></button>
+                  <button class="dash-theme-opt-btn theme-opt-btn theme-opt-supernova" data-theme-val="supernova" title="Supernova Magenta"></button>
+                  <button class="dash-theme-opt-btn theme-opt-btn theme-opt-solar" data-theme-val="solar" title="Solar Amber"></button>
+                </div>
+              </div>
+              <div class="dash-card-box">
+                <h3 style="font-size: 15px; font-weight: 700; margin-bottom: 6px;">Active Subscription</h3>
+                <p style="font-size: 13px; color: #475569; margin-bottom: 12px;">Current Plan: <strong style="color: var(--dash-cyan);">Pro Tier ($15/mo)</strong></p>
+                <button class="btn btn-secondary btn-sm" onclick="showToast('Subscription management portal opened', 'info')">Manage Subscription</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             VIEW 11: HELP & SUPPORT
+             =================================================================== -->
+        <section class="app-view-page" id="view-help">
+          <div class="dash-card-box" style="margin-bottom: 20px;">
+            <h2 style="font-size: 19px; font-weight: 700; margin-bottom: 6px;">Help & Technical Support</h2>
+            <p class="body-text" style="font-size: 13.5px;">Need assistance with ATS parsing or GitHub API synchronization? We are here to help.</p>
+          </div>
+          <div class="dash-card-box">
+            <h3 style="font-size: 15px; font-weight: 700; margin-bottom: 14px;">Contact Support Team</h3>
+            <div class="form-group">
+              <label class="form-label">Subject</label>
+              <input type="text" class="form-input" placeholder="e.g. ATS Scanner formatting question" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Details</label>
+              <textarea class="form-textarea" placeholder="Describe the issue..."></textarea>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="showToast('Support ticket submitted', 'success')">Submit Ticket</button>
+          </div>
+        </section>
+
+      </main>
+
+    </div>
+
+  </div>
+
+  <!-- =========================================================================
+       3. GLOBAL COMMAND PALETTE (Ctrl+K)
+       ========================================================================= -->
+  <div class="command-palette-overlay" id="command-palette-overlay" role="dialog" aria-modal="true">
+    <div class="command-palette-box">
+      <input type="text" id="command-search-input" class="command-search-input" placeholder="Type a tool name or page..." autocomplete="off" />
+      <div class="command-results-list" id="command-results-list"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       4. LOGOUT CONFIRMATION MODAL
+       ========================================================================= -->
+  <div class="modal-overlay" id="modal-logout-confirm" role="dialog" aria-modal="true">
+    <div class="modal-dialog modal-sm">
+      <div class="modal-header">
+        <h3 class="modal-title">Sign Out of Codefolio AI?</h3>
+        <p class="modal-description">You will need to sign in again to access your protected career intelligence dashboard.</p>
+      </div>
+      <div style="display: flex; gap: 12px; margin-top: 24px;">
+        <button class="btn btn-secondary" style="width: 100%;" id="btn-cancel-logout">Cancel</button>
+        <button class="btn btn-primary" style="width: 100%; background: #f43f5e; border-color: #f43f5e;" id="btn-confirm-logout">Sign Out</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       5. AI REPORT VIEWER & EXPORT MODAL
+       ========================================================================= -->
+  <div class="modal-overlay" id="modal-report-viewer" role="dialog" aria-modal="true">
+    <div class="modal-dialog modal-lg" style="max-width: 860px; max-height: 88vh; display: flex; flex-direction: column;">
+      <div class="modal-header" style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px;">
+        <div>
+          <h3 class="modal-title" id="report-viewer-title">AI Career Dossier</h3>
+          <p class="modal-description" id="report-viewer-sub">Verified Developer Assessment & Engineering Signals</p>
+        </div>
+        <button id="btn-close-report-viewer" style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); color: #94a3b8; width: 32px; height: 32px; border-radius: 8px; font-size: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center; line-height: 1;">&times;</button>
+      </div>
+      <div id="report-viewer-body" style="flex: 1; overflow-y: auto; background: rgba(15, 23, 42, 0.7); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 24px; color: #e2e8f0; font-size: 14px; line-height: 1.6; margin-bottom: 20px;">
+        <!-- Dynamic report preview rendered here -->
+      </div>
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
+        <button class="btn btn-secondary btn-sm" id="btn-print-report-viewer">
+          <i data-lucide="printer" style="width: 14px;"></i>
+          <span>Print / Save as PDF</span>
+        </button>
+        <div style="display: flex; gap: 10px;">
+          <button class="btn btn-secondary btn-sm" id="btn-close-report-viewer-footer">Close</button>
+          <button class="btn btn-primary btn-sm" id="btn-download-report-viewer">
+            <i data-lucide="download" style="width: 14px;"></i>
+            <span>Download to System (.html)</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  <!-- =========================================================================
+       6. PROFILE PICTURE MANAGER MODAL
+       ========================================================================= -->
+  <div class="modal-overlay" id="modal-profile-photo" role="dialog" aria-modal="true">
+    <div class="modal-dialog" style="max-width: 500px;">
+      <div class="modal-header" style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px;">
+        <div>
+          <h3 class="modal-title">Update Profile Picture</h3>
+          <p class="modal-description">Upload your headshot or choose a curated developer avatar.</p>
+        </div>
+        <button id="btn-close-photo-modal" style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); color: #94a3b8; width: 32px; height: 32px; border-radius: 8px; font-size: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center; line-height: 1;">&times;</button>
+      </div>
+
+      <!-- Live Photo Preview -->
+      <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; margin-bottom: 20px;">
+        <div style="position: relative;">
+          <div id="modal-photo-preview-circle" style="width: 86px; height: 86px; border-radius: 50%; background: linear-gradient(135deg, #6366f1 0%, #22d3ee 100%); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 28px; color: #ffffff; border: 3px solid rgba(34,211,238,0.5); box-shadow: 0 0 24px rgba(99,102,241,0.4); overflow: hidden; background-size: cover; background-position: center;">
+            <span id="modal-photo-initials" class="dynamic-user-avatar">NA</span>
+          </div>
+          <button id="modal-btn-remove-photo" style="position: absolute; top: -2px; right: -2px; width: 24px; height: 24px; border-radius: 50%; background: #f43f5e; color: #fff; border: 2px solid #0f172a; display: none; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.5); font-size: 14px; font-weight: 700;" title="Remove Photo">
+            &times;
+          </button>
+        </div>
+        <div style="font-size: 14px; font-weight: 700; color: #f8fafc; margin-top: 10px;" class="dynamic-user-name">Nilay Adak</div>
+        <div style="font-size: 12px; color: #94a3b8;" class="dynamic-user-email">nilayadak4@gmail.com</div>
+      </div>
+
+      <!-- Upload Dropzone -->
+      <div id="modal-photo-dropzone" style="border: 2px dashed rgba(99,102,241,0.35); border-radius: 12px; padding: 20px; text-align: center; background: rgba(99,102,241,0.04); cursor: pointer; transition: all 0.2s; margin-bottom: 20px;">
+        <i data-lucide="upload-cloud" style="width: 28px; height: 28px; color: var(--dash-cyan); margin-bottom: 8px;"></i>
+        <div style="font-size: 13.5px; font-weight: 600; color: #f8fafc;">Click to upload image from your computer</div>
+        <div style="font-size: 11.5px; color: #64748b; margin-top: 3px;">Supports JPG, PNG, WebP or GIF (Max 5MB)</div>
+        <input type="file" id="modal-file-input" accept="image/png, image/jpeg, image/webp, image/gif" style="display: none;" />
+      </div>
+
+      <!-- Avatar Presets -->
+      <div style="margin-bottom: 24px;">
+        <div style="font-size: 11.5px; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 10px;">Or Choose a Developer Avatar Preset</div>
+        <div id="modal-avatar-presets-grid" style="display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px;">
+          <!-- Injected via JS -->
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div style="display: flex; justify-content: flex-end; gap: 10px;">
+        <button class="btn btn-secondary btn-sm" id="modal-btn-cancel-photo">Cancel</button>
+        <button class="btn btn-primary btn-sm" id="modal-btn-save-photo" style="display: flex; align-items: center; gap: 6px;">
+          <i data-lucide="check" style="width: 14px; height: 14px;"></i>
+          <span>Save Profile Picture</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" aria-live="polite"></div>
+
+  <!-- Application Script -->
+  <script type="module" src="js/dashboard-app.js"></script>
+</body>
+</html>
