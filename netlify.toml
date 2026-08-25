@@ -1,0 +1,13 @@
+﻿[build]
+  base    = "client"
+  command = "npm install && npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# SPA routing — all paths fall back to index.html
+[[redirects]]
+  from   = "/*"
+  to     = "/index.html"
+  status = 200
