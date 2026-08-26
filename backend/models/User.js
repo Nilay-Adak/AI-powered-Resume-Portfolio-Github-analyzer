@@ -57,8 +57,10 @@ const userSchema = new mongoose.Schema({
   timestamps: true
 });
 
-// Auto-generate avatarText before saving
-userSchema.pre('save', function (next) {
+// Auto-generate avatar text and hash password before saving
+userSchema.pre('save', async function () {
+
+  // Generate avatar text
   if (this.isModified('name') || !this.avatarText) {
     this.avatarText = this.name
       .split(' ')
@@ -67,16 +69,13 @@ userSchema.pre('save', function (next) {
       .substring(0, 2)
       .toUpperCase();
   }
-  next();
-});
 
-// Hash password before saving
-userSchema.pre('save', async function (next) {
-  if (!this.isModified('passwordHash')) return next();
-  this.passwordHash = await bcrypt.hash(this.passwordHash, 12);
-  next();
-});
+  // Hash password only if it was changed
+  if (this.isModified('passwordHash')) {
+    this.passwordHash = await bcrypt.hash(this.passwordHash, 12);
+  }
 
+});
 // Compare password method
 userSchema.methods.comparePassword = async function (candidatePassword) {
   return bcrypt.compare(candidatePassword, this.passwordHash);
